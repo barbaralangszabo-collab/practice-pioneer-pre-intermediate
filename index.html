@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pioneer Pre-Intermediate - Vocabulary & Grammar Master</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap');
+        :root {
+            --primary: #1B5E20;
+            --primary-mid: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-soft: #E8F5E9;
+            --primary-pale: #F1F8F3;
+            --accent: #00897B;
+            --warning: #EF6C00;
+            --warning-soft: #FFF3E0;
+            --bg: #EEF5F0;
+            --surface: #FFFFFF;
+            --text: #1B2A20;
+            --text-muted: #526B5C;
+            --success: #2E7D32;
+            --error: #C62828;
+            --border: #D5E5DA;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+            padding-bottom: 3rem;
+        }
+        header {
+            padding: 1.35rem 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, #144A18 0%, #1B5E20 55%, #2E7D32 100%);
+            color: white;
+            border-bottom: 3px solid #66BB6A;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 14px rgba(20, 74, 24, 0.18);
+        }
+        header h1 {
+            font-family: 'Nunito', sans-serif;
+            margin: 0;
+            font-size: 1.85rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+        header p {
+            margin: 0.25rem 0 0;
+            font-size: 0.9rem;
+            opacity: 0.92;
+        }
+
+        .container { max-width: 920px; margin: 1.5rem auto; padding: 0 1.25rem; }
+
+        /* Module Grid */
+        .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.15rem; }
+        .mod-card {
+            background: var(--surface);
+            padding: 1.45rem 1.2rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            border: 2.5px solid var(--border);
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 14px rgba(27, 94, 32, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .mod-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 22px rgba(27, 94, 32, 0.14);
+            background: #FAFDFA;
+        }
+        .mod-icon-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+        .mod-title { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.2rem; line-height: 1.25; }
+        .mod-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.35rem; font-weight: 600; }
+
+        /* 12 Shades of Green for Modules 1-12 */
+        .u1  { border-color: #2E7D32; color: #1B5E20; } .u1  .mod-icon-wrap { background: #E8F5E9; color: #2E7D32; }
+        .u2  { border-color: #00897B; color: #004D40; } .u2  .mod-icon-wrap { background: #E0F2F1; color: #00897B; }
+        .u3  { border-color: #43A047; color: #1B5E20; } .u3  .mod-icon-wrap { background: #E8F5E9; color: #43A047; }
+        .u4  { border-color: #558B2F; color: #33691E; } .u4  .mod-icon-wrap { background: #F1F8E9; color: #558B2F; }
+        .u5  { border-color: #00796B; color: #004D40; } .u5  .mod-icon-wrap { background: #E0F2F1; color: #00796B; }
+        .u6  { border-color: #388E3C; color: #1B5E20; } .u6  .mod-icon-wrap { background: #E8F5E9; color: #388E3C; }
+        .u7  { border-color: #689F38; color: #33691E; } .u7  .mod-icon-wrap { background: #F1F8E9; color: #689F38; }
+        .u8  { border-color: #26A69A; color: #004D40; } .u8  .mod-icon-wrap { background: #E0F2F1; color: #00796B; }
+        .u9  { border-color: #1B5E20; color: #144A18; } .u9  .mod-icon-wrap { background: #C8E6C9; color: #1B5E20; }
+        .u10 { border-color: #4CAF50; color: #1B5E20; } .u10 .mod-icon-wrap { background: #E8F5E9; color: #2E7D32; }
+        .u11 { border-color: #00695C; color: #004D40; } .u11 .mod-icon-wrap { background: #E0F2F1; color: #00695C; }
+        .u12 { border-color: #7CB342; color: #33691E; } .u12 .mod-icon-wrap { background: #F1F8E9; color: #558B2F; }
+
+        /* App View */
+        #app-view { display: none; animation: fadeIn 0.35s ease-out; }
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 1.25rem;
+        }
+        .back-btn {
+            background: var(--primary-soft);
+            border: 2px solid #A5D6A7;
+            color: var(--primary);
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            padding: 9px 18px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+        .back-btn:hover { background: #C8E6C9; }
+        .unit-heading {
+            font-family: 'Nunito', sans-serif;
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        /* Mode Tabs */
+        .mode-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+            justify-content: center;
+            background: var(--surface);
+            padding: 8px;
+            border-radius: 16px;
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 12px rgba(27, 94, 32, 0.05);
+        }
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 11px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background: var(--primary-pale); color: var(--primary); }
+        .tab-btn.active {
+            background: var(--primary-mid);
+            color: white;
+            box-shadow: 0 3px 8px rgba(46, 125, 50, 0.28);
+        }
+
+        /* Progress Bar & Controls Strip */
+        .control-strip {
+            max-width: 640px;
+            margin: 0 auto 1rem;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .pill-btn {
+            padding: 6px 13px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border);
+            background: var(--primary-pale);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .pill-btn:hover { border-color: var(--primary-mid); }
+        .pill-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .pill-btn.difficult-active {
+            background: var(--warning);
+            color: white;
+            border-color: var(--warning);
+        }
+        .reset-btn {
+            padding: 6px 13px;
+            border-radius: 20px;
+            border: 1.5px solid #A5D6A7;
+            background: white;
+            color: var(--primary-mid);
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .reset-btn:hover { background: var(--primary-soft); }
+
+        .progress-wrap {
+            max-width: 640px;
+            margin: 0 auto 1.15rem;
+        }
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #D5E5DA;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2E7D32, #66BB6A);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* Compact Vocabulary Flashcards */
+        .card-wrapper {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .card-box {
+            width: 100%;
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .card-inner.flipped { transform: rotateY(180deg); }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 22px;
+            border: 3px solid #A5D6A7;
+            background: var(--surface);
+            padding: 20px 24px;
+            box-shadow: 0 10px 24px rgba(27, 94, 32, 0.08);
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            background: var(--primary-pale);
+            border-color: var(--primary-mid);
+        }
+        .card-top-actions {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-mid);
+            background: var(--primary-soft);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .star-btn {
+            background: white;
+            border: 1.5px solid var(--border);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        .star-btn:hover { border-color: var(--warning); color: var(--warning); }
+        .star-btn.is-difficult {
+            background: var(--warning-soft);
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+        .eng-word {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2.05rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-top: 12px;
+        }
+        .eng-ex {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-top: 10px;
+            font-size: 0.96rem;
+            max-width: 92%;
+            line-height: 1.35;
+        }
+        .speak-btn {
+            margin-top: 14px;
+            background: var(--primary-mid);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.25);
+            transition: 0.2s;
+        }
+        .speak-btn:hover { background: var(--primary); transform: scale(1.06); }
+        .eng-def {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            max-width: 92%;
+            margin-top: 14px;
+        }
+        .reveal-hun-btn {
+            margin-top: 14px;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary-mid);
+            padding: 7px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .reveal-hun-btn:hover { background: var(--primary-soft); }
+        .hun-word-box {
+            margin-top: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary);
+            background: white;
+            padding: 6px 16px;
+            border-radius: 12px;
+            border: 1.5px solid #A5D6A7;
+        }
+        .requeue-notice {
+            text-align: center;
+            font-size: 0.83rem;
+            color: var(--warning);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        /* Step-by-Step Practice Zone (Vocab & Grammar) */
+        .practice-zone {
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--surface);
+            padding: 2rem 1.75rem;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 26px rgba(27, 94, 32, 0.08);
+            border: 2px solid var(--border);
+        }
+        .hint-pill {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-bottom: 0.75rem;
+        }
+        .sentence-display {
+            font-size: 1.25rem;
+            margin: 0.9rem 0 1.2rem;
+            line-height: 1.5;
+            color: var(--text);
+            font-weight: 600;
+        }
+        .practice-input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+        input.quiz-input {
+            width: 100%;
+            max-width: 340px;
+            padding: 12px 16px;
+            font-size: 1.2rem;
+            border-radius: 13px;
+            border: 2.5px solid var(--border);
+            text-align: center;
+            outline: none;
+            font-family: inherit;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        input.quiz-input:focus { border-color: var(--primary-mid); }
+        input.quiz-input.correct { border-color: var(--success); background: var(--primary-soft); color: var(--success); }
+        input.quiz-input.wrong { border-color: var(--error); background: #FFEBEE; color: var(--error); }
+
+        .mc-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .mc-btn {
+            background: var(--primary-pale);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 12px 14px;
+            border-radius: 13px;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.18s;
+        }
+        .mc-btn:hover:not(:disabled) { border-color: var(--primary-mid); background: var(--primary-soft); }
+        .mc-btn:disabled { cursor: default; }
+        .mc-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: white;
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 0.85rem;
+            border: 1.5px solid #A5D6A7;
+            flex-shrink: 0;
+        }
+        .mc-btn.correct { background: var(--primary-soft); border-color: var(--success); color: var(--success); }
+        .mc-btn.correct .mc-letter { background: var(--success); color: white; border-color: var(--success); }
+        .mc-btn.wrong { background: #FFEBEE; border-color: var(--error); color: var(--error); }
+        .mc-btn.wrong .mc-letter { background: var(--error); color: white; border-color: var(--error); }
+
+        .action-btn {
+            background: var(--primary-mid);
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 13px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .action-btn:hover { background: var(--primary); }
+        .action-btn.secondary {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1.5px solid #A5D6A7;
+        }
+        .action-btn.secondary:hover { background: #C8E6C9; }
+
+        .feedback-msg {
+            margin-top: 14px;
+            font-weight: 800;
+            min-height: 26px;
+            font-size: 0.98rem;
+        }
+        .score-badge {
+            background: var(--primary);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 22px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-top: 14px;
+            display: inline-block;
+        }
+
+        /* End of Session Summary Card */
+        .summary-card {
+            max-width: 560px;
+            margin: 0 auto;
+            background: var(--surface);
+            border: 2.5px solid #81C784;
+            border-radius: 24px;
+            padding: 2.25rem 1.75rem;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(27, 94, 32, 0.1);
+        }
+        .summary-pct {
+            font-family: 'Nunito', sans-serif;
+            font-size: 3.4rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin: 0.4rem 0;
+        }
+        .summary-detail {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 1.4rem;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 1.1rem;
+        }
+        .btn-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(27, 94, 32, 0.08);
+            transition: 0.2s;
+        }
+        .btn-circle:hover { background: var(--primary-soft); border-color: var(--primary-mid); }
+
+        /* Grammar Guide View (Hungarian Explanations) */
+        .grammar-section {
+            background: var(--surface);
+            border-radius: 22px;
+            border: 2px solid var(--border);
+            padding: 1.6rem;
+            box-shadow: 0 8px 20px rgba(27, 94, 32, 0.06);
+        }
+        .grammar-section h3 {
+            font-family: 'Nunito', sans-serif;
+            color: var(--primary);
+            margin: 0 0 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .grammar-cards { display: grid; gap: 1rem; }
+        .g-rule-card {
+            background: var(--primary-pale);
+            border-left: 5px solid var(--primary-mid);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+        }
+        .g-rule-title { font-weight: 800; color: var(--primary); font-size: 1.05rem; margin-bottom: 0.35rem; }
+        .g-rule-desc { font-size: 0.94rem; line-height: 1.5; color: var(--text); margin-bottom: 0.5rem; }
+        .g-rule-ex {
+            font-size: 0.9rem;
+            background: white;
+            padding: 0.55rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            color: var(--primary-mid);
+            font-weight: 600;
+        }
+
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 600px) {
+            .mc-options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Pioneer Pre-Intermediate</h1>
+    <p>Key Vocabulary Flashcards, Practice &amp; Grammar Exercises (Modules 1–12)</p>
+</header>
+
+<div id="menu-view" class="container">
+    <div id="module-selector" class="module-grid"></div>
+</div>
+
+<div id="app-view" class="container">
+    <div class="top-bar">
+        <button class="back-btn" onclick="goHome()"><i data-lucide="arrow-left" size="20"></i> Back to Modules</button>
+        <h2 id="unit-title" class="unit-heading"></h2>
+    </div>
+
+    <div class="mode-tabs">
+        <button id="tab-flashcards" class="tab-btn active" onclick="setMode('flashcards')"><i data-lucide="layers" size="18"></i> Vocabulary Flashcards</button>
+        <button id="tab-vocab-practice" class="tab-btn" onclick="setMode('vocab-practice')"><i data-lucide="pen-tool" size="18"></i> Vocabulary Practice</button>
+        <button id="tab-grammar-practice" class="tab-btn" onclick="setMode('grammar-practice')"><i data-lucide="check-square" size="18"></i> Grammar Practice</button>
+        <button id="tab-grammar-guide" class="tab-btn" onclick="setMode('grammar-guide')"><i data-lucide="book-open" size="18"></i> Grammar Guide (HU)</button>
+    </div>
+
+    <!-- MODE 1: VOCABULARY FLASHCARDS -->
+    <div id="flashcards-ui">
+        <div class="control-strip">
+            <div class="filter-group">
+                <button id="fc-filter-all" class="pill-btn active" onclick="setFlashcardFilter('all')">All Words (<span id="fc-all-count">24</span>)</button>
+                <button id="fc-filter-diff" class="pill-btn" onclick="setFlashcardFilter('difficult')"><i data-lucide="star" size="14"></i> Difficult (<span id="fc-diff-count">0</span>)</button>
+            </div>
+            <button class="reset-btn" onclick="resetAndShuffleFlashcards()"><i data-lucide="shuffle" size="14"></i> Reset &amp; Shuffle</button>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-meta">
+                <span id="fc-progress-label">Card 1 of 24</span>
+                <span id="fc-progress-pct">4%</span>
+            </div>
+            <div class="progress-track"><div id="fc-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="fc-requeue-msg" class="requeue-notice hidden"></div>
+
+        <div class="card-wrapper">
+            <div class="card-box" onclick="flipCard()">
+                <div id="card-inner" class="card-inner">
+                    <div class="card-face">
+                        <div class="card-top-actions">
+                            <span class="card-badge">Click to flip</span>
+                            <button id="star-btn-front" class="star-btn" onclick="toggleDifficult(event)"><i data-lucide="star" size="14"></i> Mark Difficult</button>
+                        </div>
+                        <div id="eng-word" class="eng-word">Word</div>
+                        <div id="eng-ex" class="eng-ex">Example sentence</div>
+                        <button class="speak-btn" onclick="speak(event)" title="Listen to pronunciation"><i data-lucide="volume-2" size="20"></i></button>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="card-top-actions">
+                            <span class="card-badge">English Explanation</span>
+                            <button id="star-btn-back" class="star-btn" onclick="toggleDifficult(event)"><i data-lucide="star" size="14"></i> Mark Difficult</button>
+                        </div>
+                        <div id="eng-def" class="eng-def">English definition goes here</div>
+                        <button id="reveal-hun-btn" class="reveal-hun-btn" onclick="revealHungarian(event)">
+                            <i data-lucide="eye" size="16"></i> Show Hungarian Equivalent
+                        </button>
+                        <div id="hun-word" class="hun-word-box hidden">Jelentés</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-bar">
+                <button class="btn-circle" onclick="navFlashcard(-1)" title="Previous card"><i data-lucide="arrow-left" size="22"></i></button>
+                <span id="counter-text" style="font-weight: 900; font-size: 1.15rem; min-width: 90px; text-align: center;">1 / 24</span>
+                <button class="btn-circle" onclick="navFlashcard(1)" title="Next card"><i data-lucide="arrow-right" size="22"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODE 2: VOCABULARY PRACTICE (ONE-BY-ONE) -->
+    <div id="vocab-practice-ui" class="hidden">
+        <div class="control-strip">
+            <span style="font-size: 0.86rem; font-weight: 700; color: var(--text-muted);">Type the missing English word using its definition</span>
+            <button class="reset-btn" onclick="resetAndShuffleVocabQuiz()"><i data-lucide="shuffle" size="14"></i> Reset &amp; Shuffle</button>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-meta">
+                <span id="vp-progress-label">Question 1 of 24</span>
+                <span id="vp-progress-pct">0%</span>
+            </div>
+            <div class="progress-track"><div id="vp-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="vp-card" class="practice-zone">
+            <div id="vp-hint" class="hint-pill">Definition: ...</div>
+            <div id="vp-sentence" class="sentence-display">...</div>
+            <div class="practice-input-row">
+                <input type="text" id="vp-input" class="quiz-input" placeholder="Type the English word..." autocomplete="off">
+                <button id="vp-check-btn" class="action-btn" onclick="checkVocabAnswer()">Check</button>
+                <button id="vp-reveal-btn" class="action-btn secondary" onclick="revealVocabSolution()">Show Answer</button>
+                <button id="vp-next-btn" class="action-btn hidden" onclick="nextVocabQuestion()">Next <i data-lucide="arrow-right" size="16" style="vertical-align: middle;"></i></button>
+            </div>
+            <div id="vp-feedback" class="feedback-msg"></div>
+            <div id="vp-score-badge" class="score-badge">Score: 0 / 24 (0%)</div>
+        </div>
+
+        <div id="vp-summary" class="summary-card hidden">
+            <div class="card-badge">Vocabulary Practice Complete</div>
+            <div id="vp-final-pct" class="summary-pct">0%</div>
+            <div id="vp-final-detail" class="summary-detail">You answered 0 out of 24 correctly.</div>
+            <button class="action-btn" onclick="resetAndShuffleVocabQuiz()"><i data-lucide="shuffle" size="16" style="vertical-align: middle; margin-right: 6px;"></i> Restart &amp; Shuffle</button>
+        </div>
+    </div>
+
+    <!-- MODE 3: GRAMMAR PRACTICE (ONE-BY-ONE) -->
+    <div id="grammar-practice-ui" class="hidden">
+        <div class="control-strip">
+            <span style="font-size: 0.86rem; font-weight: 700; color: var(--text-muted);">Choose the correct grammatical option</span>
+            <button class="reset-btn" onclick="resetAndShuffleGrammarQuiz()"><i data-lucide="shuffle" size="14"></i> Reset &amp; Shuffle</button>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-meta">
+                <span id="gp-progress-label">Exercise 1 of 10</span>
+                <span id="gp-progress-pct">0%</span>
+            </div>
+            <div class="progress-track"><div id="gp-progress-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="gp-card" class="practice-zone">
+            <div id="gp-topic" class="hint-pill">Grammar Topic</div>
+            <div id="gp-question" class="sentence-display">...</div>
+            <div id="gp-options" class="mc-options"></div>
+            <div id="gp-feedback" class="feedback-msg"></div>
+            <div style="margin-top: 10px;">
+                <button id="gp-next-btn" class="action-btn hidden" onclick="nextGrammarQuestion()">Next Exercise <i data-lucide="arrow-right" size="16" style="vertical-align: middle;"></i></button>
+            </div>
+            <div id="gp-score-badge" class="score-badge">Score: 0 / 10 (0%)</div>
+        </div>
+
+        <div id="gp-summary" class="summary-card hidden">
+            <div class="card-badge">Grammar Practice Complete</div>
+            <div id="gp-final-pct" class="summary-pct">0%</div>
+            <div id="gp-final-detail" class="summary-detail">You answered 0 out of 10 correctly.</div>
+            <button class="action-btn" onclick="resetAndShuffleGrammarQuiz()"><i data-lucide="shuffle" size="16" style="vertical-align: middle; margin-right: 6px;"></i> Restart &amp; Shuffle</button>
+        </div>
+    </div>
+
+    <!-- MODE 4: GRAMMAR GUIDE (HUNGARIAN EXPLANATIONS) -->
+    <div id="grammar-guide-ui" class="hidden">
+        <div class="grammar-section">
+            <h3><i data-lucide="book-open" size="22"></i> Nyelvtani Összefoglaló (Magyar magyarázat)</h3>
+            <div id="grammar-rules-list" class="grammar-cards"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const database = {
+    1: {
+        t: "Module 1: Trending", i: "trending-up", c: "u1",
+        words: [
+            {e:"trendy", d:"fashionable and modern in style", h:"divatos", x:"She always wears trendy clothes.", q:"My sister loves buying _____ outfits from new designers."},
+            {e:"casual", d:"relaxed and informal, suitable for everyday wear", h:"hétköznapi / lezser", x:"He prefers casual clothes like jeans and a T-shirt.", q:"Fridays are _____ dress days at our office."},
+            {e:"brand", d:"a type of product made by a particular company", h:"márka", x:"What is your favourite sportswear brand?", q:"This Italian _____ is famous for luxury leather bags."},
+            {e:"outfit", d:"a set of clothes worn together for a particular occasion", h:"öltözék / szett", x:"She bought a new outfit for the party.", q:"She picked out a stylish _____ for the job interview."},
+            {e:"accessory", d:"a small item such as a belt, bag, or jewellery worn with clothes", h:"kiegészítő", x:"A scarf is a great winter accessory.", q:"Sunglasses are my favourite summer _____."},
+            {e:"bargain", d:"something bought for less than its usual price", h:"alkalmi vétel", x:"At half price, that jacket was a real bargain!", q:"I found this designer coat at a thrift shop—it was a total _____."},
+            {e:"afford", d:"to have enough money to buy or pay for something", h:"megengedhet magának (anyagilag)", x:"I can't afford to buy a new car right now.", q:"Students often cannot _____ expensive designer labels."},
+            {e:"gadget", d:"a small, useful electronic device or tool", h:"kütyü / szerkezet", x:"He loves buying the latest kitchen gadgets.", q:"A smartwatch is a very handy _____ for runners."},
+            {e:"update", d:"to add the most recent information to something", h:"frissít", x:"Don't forget to update your social media profile.", q:"You should _____ your antivirus software regularly."},
+            {e:"upload", d:"to transfer data or files from your device to the internet", h:"feltölt", x:"She uploaded her holiday photos yesterday.", q:"It took five minutes to _____ the video to YouTube."},
+            {e:"download", d:"to copy data or files from the internet onto your device", h:"letölt", x:"You can download the app for free.", q:"Click here to _____ the PDF worksheet."},
+            {e:"socialise", d:"to spend time with other people in a friendly way", h:"társasági életet él / barátkozik", x:"People often go to cafés to socialise.", q:"Joining a sports club is a great way to _____."},
+            {e:"influence", d:"the power to affect how someone thinks or behaves", h:"befolyás / hatás", x:"Social media has a huge influence on teenagers.", q:"Friends often have a strong _____ on our music taste."},
+            {e:"appearance", d:"the way someone or something looks on the outside", h:"külső megjelenés", x:"He cares a lot about his physical appearance.", q:"You shouldn't judge people solely by their _____."},
+            {e:"commercial", d:"an advertisement on television or radio", h:"reklám (TV/rádió)", x:"That funny car commercial made everyone laugh.", q:"During the film, there was a three-minute _____ break."},
+            {e:"logo", d:"a symbol or design used by a company to identify itself", h:"logó / embléma", x:"The Nike swoosh is a world-famous logo.", q:"Their company _____ is printed on every box."},
+            {e:"slogan", d:"a short, memorable phrase used in advertising", h:"szlogen / jelmondat", x:"'Just Do It' is a famous advertising slogan.", q:"A catchy _____ helps customers remember a brand."},
+            {e:"customer", d:"a person who buys goods or services from a shop", h:"vásárló / ügyfél", x:"The shop assistant was very polite to the customer.", q:"Every _____ receives a receipt at the checkout."},
+            {e:"refund", d:"money returned to you when you bring back a product", h:"pénzvisszatérítés", x:"I returned the broken phone and got a full refund.", q:"If the shoes don't fit, you can ask for a _____."},
+            {e:"receipt", d:"a piece of paper proving you paid for something", h:"nyugta / blokk", x:"Keep your receipt in case you need to exchange the shirt.", q:"Always check your _____ before leaving the supermarket."},
+            {e:"be into", d:"to be very interested in or enthusiastic about something", h:"odavan valamiért / érdeklődik", x:"Mark is really into photography.", q:"My brother is really _____ skateboarding and street art."},
+            {e:"keep in touch", d:"to stay in contact with someone by calling or messaging", h:"tartja a kapcsolatot", x:"We promised to keep in touch after graduation.", q:"Even though she moved abroad, we _____ via video calls."},
+            {e:"come across", d:"to find or meet something or someone by chance", h:"rábukkan / véletlenül találkozik", x:"I came across an old photo while cleaning my room.", q:"While browsing online, I _____ a great blog about travel."},
+            {e:"stand out", d:"to be easily seen or noticeable compared to others", h:"kitűnik / feltűnő", x:"Her bright red coat made her stand out in the crowd.", q:"Good design helps a product _____ on the shelf."}
+        ],
+        grammarRules: [
+            { title: "Present Simple vs. Present Continuous", desc: "A Present Simple-t általános igazságokra, szokásokra és rendszeres cselekvésekre használjuk (pl. usually, every day). A Present Continuous-t a beszéd pillanatában zajló vagy ideiglenes cselekvésekre (pl. now, at the moment, these days).", ex: "She usually wears jeans, but today she is wearing a dress." },
+            { title: "Stative Verbs (Állapotigék)", desc: "Érzékelést, érzelmet, tudást vagy birtoklást kifejező igéket (pl. love, hate, know, want, believe, own) nem használunk folyamatos alakban.", ex: "I want to buy this jacket. (NEM: I am wanting)" },
+            { title: "Past Simple & Used to", desc: "A Past Simple-t lezárt múltbeli eseményekre használjuk. A 'used to + főnévi igenév' szerkezetet olyan múltbeli szokásokra vagy állapotokra, amelyek már nem igazak.", ex: "He used to have long hair when he was a teenager, but now it's short." },
+            { title: "Prepositions of Time & Quantifiers", desc: "Időhatározók: at (óra, ünnep), on (napok, dátumok), in (hónapok, évek, napszakok). Mennyiségjelzők: much/little (megszámlálhatatlan), many/few (megszámlálható), a lot of (mindkettő).", ex: "We don't have much time, and there are only a few tickets left." }
+        ],
+        grammarQuiz: [
+            { topic: "Present Simple vs Continuous", q: "Look! Tom _____ a bright green jacket today.", opts: ["wears", "is wearing", "wore", "used to wear"], ans: 1 },
+            { topic: "Stative Verbs", q: "I _____ this new smartphone app is very useful.", opts: ["am thinking", "think", "was thinking", "am think"], ans: 1 },
+            { topic: "Present Simple", q: "How often _____ your sister _____ her social media profile?", opts: ["is / updating", "do / update", "does / update", "did / updated"], ans: 2 },
+            { topic: "Used to", q: "When I was ten, I _____ cartoons every Saturday morning.", opts: ["use to watch", "am watching", "used to watch", "was watch"], ans: 2 },
+            { topic: "Used to (Negative)", q: "People _____ have smartphones thirty years ago.", opts: ["didn't use to", "didn't used to", "weren't use to", "not used to"], ans: 0 },
+            { topic: "Prepositions of Time", q: "The winter sale starts _____ Monday morning _____ 9 o'clock.", opts: ["in / at", "at / on", "on / in", "on / at"], ans: 3 },
+            { topic: "Quantifiers", q: "Hurry up! We don't have _____ time before the shop closes.", opts: ["many", "much", "a few", "several"], ans: 1 },
+            { topic: "Quantifiers", q: "There are only _____ bargains left on the clearance rail.", opts: ["a little", "much", "a few", "any"], ans: 2 },
+            { topic: "Present Continuous (Temporary)", q: "These days, more and more teenagers _____ second-hand clothes.", opts: ["are buying", "buys", "bought", "are buy"], ans: 0 },
+            { topic: "Past Simple", q: "Yesterday I _____ a great pair of trainers for half price.", opts: ["find", "was finding", "found", "used to find"], ans: 2 }
+        ]
+    },
+    2: {
+        t: "Module 2: Face-to-face", i: "users", c: "u2",
+        words: [
+            {e:"gesture", d:"a movement of the hands or head to express an idea or feeling", h:"gesztus / kézmozdulat", x:"Nodding your head is a common gesture for 'yes'.", q:"Waving your hand is a universal _____ of greeting."},
+            {e:"facial expression", d:"the look on someone's face showing their emotions", h:"arckifejezés", x:"Her facial expression showed she was surprised.", q:"Actors use every _____ to show anger, joy, or fear."},
+            {e:"eye contact", d:"looking directly into someone else's eyes when speaking", h:"szemkontaktus", x:"Maintaining eye contact shows confidence.", q:"In many cultures, making _____ shows honesty and interest."},
+            {e:"nod", d:"to move your head up and down to show agreement", h:"bólint", x:"Everyone nodded when the teacher asked if they understood.", q:"He didn't say a word; he just gave a quick _____."},
+            {e:"shake hands", d:"to hold someone's right hand and move it up and down in greeting", h:"kezet fog", x:"Business people usually shake hands when they meet.", q:"It is polite to _____ firmly when introduced to someone."},
+            {e:"hug", d:"to put your arms around someone tightly to show affection", h:"megölel / ölelés", x:"She gave her best friend a warm hug at the airport.", q:"Parents often _____ their children before they leave for school."},
+            {e:"bow", d:"to bend your head or upper body forward as a sign of respect", h:"meghajol", x:"In Japan, people bow when greeting each other.", q:"The actors came on stage to _____ to the applauding audience."},
+            {e:"embarrassed", d:"feeling shy, awkward, or ashamed in front of others", h:"zavarban van / szégyelli magát", x:"I felt so embarrassed when I forgot his name.", q:"She turned bright red and felt deeply _____."},
+            {e:"annoyed", d:"slightly angry or irritated by something", h:"bosszús / ideges", x:"Dad was annoyed because the train was delayed.", q:"I get really _____ when people talk loudly in the cinema."},
+            {e:"confused", d:"unable to think clearly or understand what is happening", h:"zavarodott / összezavarodott", x:"The street signs were unclear, so we got confused.", q:"The instructions were so complicated that everyone looked _____."},
+            {e:"confident", d:"feeling sure about your own abilities and qualities", h:"magabiztos", x:"She felt confident before her English presentation.", q:"Practising your speech will make you feel more _____."},
+            {e:"anxious", d:"worried and nervous about something that might happen", h:"aggódó / szorongó", x:"Students often feel anxious before final exams.", q:"He was _____ waiting for the doctor's phone call."},
+            {e:"relieved", d:"happy and relaxed because something unpleasant ended or didn't happen", h:"megkönnyebbült", x:"We were relieved to hear everyone was safe.", q:"When I found my lost wallet, I felt hugely _____."},
+            {e:"curious", d:"eager to know or learn more about something", h:"kíváncsi", x:"Children are naturally curious about the world.", q:"I'm _____ to find out what happens at the end of the book."},
+            {e:"stranger", d:"someone you do not know at all", h:"idegen (személy)", x:"Never give personal details to a stranger online.", q:"A kind _____ helped me carry my heavy suitcase up the stairs."},
+            {e:"acquaintance", d:"a person you know slightly, but not a close friend", h:"ismerős", x:"He is just a business acquaintance, not a close friend.", q:"We met at a conference once, so she's only an _____."},
+            {e:"colleague", d:"someone you work with in the same company or team", h:"kolléga / munkatárs", x:"I had lunch with a colleague from the marketing team.", q:"My _____ helped me finish the report before the deadline."},
+            {e:"apologise", d:"to say sorry for doing something wrong", h:"bocsánatot kér", x:"You should apologise for arriving half an hour late.", q:"He called to _____ for missing the meeting."},
+            {e:"complain", d:"to say that you are unhappy or dissatisfied with something", h:"panaszkodik / reklamál", x:"Customers complained about the slow service.", q:"If the soup is cold, you should _____ to the waiter."},
+            {e:"interrupt", d:"to stop someone from speaking by saying or doing something", h:"félbeszakít", x:"It's rude to interrupt people while they are talking.", q:"Excuse me, may I _____ for just a second?"},
+            {e:"misunderstand", d:"to fail to understand someone or something correctly", h:"félreért", x:"Sorry, I misunderstood your directions and turned left.", q:"People often _____ jokes written in text messages."},
+            {e:"fall out with", d:"to have an argument with someone and stop being friendly", h:"összeveszik valakivel", x:"Anna fell out with her sister over a borrowed dress.", q:"Best friends sometimes _____ each other, but they soon make up."},
+            {e:"get along with", d:"to have a friendly relationship with someone", h:"jól kijön valakivel", x:"Do you get along well with your new flatmate?", q:"It's important to _____ your teammates at work."},
+            {e:"make up", d:"to become friends again after an argument", h:"kibékül", x:"They argued yesterday, but they made up this morning.", q:"After a silly disagreement, the two brothers decided to _____."}
+        ],
+        grammarRules: [
+            { title: "Present Perfect Simple", desc: "A Present Perfect Simple-t (have/has + V3) olyan múltbeli cselekvésekre használjuk, amelyek időpontja nem meghatározott, vagy amelyeknek a jelenben is látható eredménye van. Gyakori időhatározók: ever, never, already, yet, just, so far.", ex: "I have just met our new colleague. Have you spoken to him yet?" },
+            { title: "Present Perfect Simple vs. Past Simple", desc: "Ha megnevezzük a múltbeli cselekvés pontos idejét (yesterday, last week, in 2022, ago), mindig Past Simple-t használunk! Ha nincs pontos időpont, Present Perfect-et.", ex: "She has visited London three times. She went there last summer." },
+            { title: "For vs. Since", desc: "A 'for' egy időtartamot jelöl (pl. for two years, for a long time), míg a 'since' egy kezdő időpontot (pl. since 2020, since Monday, since I was a child).", ex: "We have known each other for five years / since 2021." },
+            { title: "Have been vs. Have gone", desc: "A 'have/has been to' azt jelenti, hogy valaki elment valahova, és már vissza is tért. A 'have/has gone to' azt, hogy elment oda, és még mindig ott van.", ex: "Tom isn't here; he has gone to the bank. / I have been to Paris twice." }
+        ],
+        grammarQuiz: [
+            { topic: "Present Perfect (Already / Yet)", q: "Have you apologised to Sarah _____?", opts: ["already", "just", "yet", "ever"], ans: 2 },
+            { topic: "Present Perfect vs Past Simple", q: "We _____ friends since we started secondary school.", opts: ["are", "were", "have been", "had been"], ans: 2 },
+            { topic: "For vs Since", q: "My brother has lived in Budapest _____ six years.", opts: ["since", "for", "ago", "during"], ans: 1 },
+            { topic: "Past Simple (Specific Time)", q: "I _____ an old acquaintance at the train station yesterday.", opts: ["have met", "meet", "met", "was meet"], ans: 2 },
+            { topic: "Have been vs Have gone", q: "Where is Lisa? She _____ to the post office to send a parcel.", opts: ["has been", "has gone", "went", "was going"], ans: 1 },
+            { topic: "Present Perfect (Ever / Never)", q: "Have you _____ bowed to greet someone?", opts: ["never", "yet", "ever", "since"], ans: 2 },
+            { topic: "For vs Since", q: "They haven't spoken to each other _____ last Friday.", opts: ["for", "ago", "since", "yet"], ans: 2 },
+            { topic: "Present Perfect (Just)", q: "Don't worry, I have _____ sent the email to our manager.", opts: ["yet", "just", "ever", "for"], ans: 1 },
+            { topic: "Present Perfect vs Past Simple", q: "When _____ you _____ out with your neighbour?", opts: ["have / fallen", "did / fall", "did / fell", "have / fell"], ans: 1 },
+            { topic: "Have been vs Have gone", q: "Mark _____ to Tokyo twice, so he knows the city well.", opts: ["has gone", "went", "has been", "is going"], ans: 2 }
+        ]
+    },
+    3: {
+        t: "Module 3: Something new", i: "sparkles", c: "u3",
+        words: [
+            {e:"experience", d:"an event or activity that affects you or gives you knowledge", h:"élmény / tapasztalat", x:"Paragliding was the best experience of my life.", q:"Living abroad was an unforgettable _____ for me."},
+            {e:"challenge", d:"a new or difficult task that tests your ability and skill", h:"kihívás", x:"Learning Chinese is a real challenge.", q:"Climbing Mount Kilimanjaro was the biggest _____ of his career."},
+            {e:"achievement", d:"something very good and difficult that you have succeeded in doing", h:"teljesítmény / eredmény", x:"Winning the gold medal was a huge achievement.", q:"Graduating with top marks is a proud _____."},
+            {e:"opportunity", d:"a chance to do something you want to do", h:"lehetőség / alkalom", x:"Don't miss this opportunity to study abroad.", q:"The internship gave her a great _____ to learn new skills."},
+            {e:"ambition", d:"a strong desire to achieve something important in life", h:"ambíció / becsvágy", x:"His main ambition is to become a pilot.", q:"She has always had the _____ to run her own business."},
+            {e:"succeed", d:"to achieve what you wanted or tried to do", h:"sikerrel jár / sikerül", x:"If you work hard, you will succeed.", q:"After three attempts, he finally managed to _____."},
+            {e:"fail", d:"to not succeed in achieving what you tried to do", h:"elbukik / megbukik", x:"He failed his driving test the first time.", q:"If you don't revise, you might _____ the exam."},
+            {e:"give up", d:"to stop trying to do something before you have finished", h:"feladja", x:"Never give up on your dreams!", q:"The puzzle was hard, so she decided to _____."},
+            {e:"take up", d:"to start doing a new hobby, sport, or activity", h:"elkezd (hobbit/sportot)", x:"I've decided to take up tennis this spring.", q:"My dad wants to _____ photography after he retires."},
+            {e:"look forward to", d:"to feel happy and excited about something that is going to happen", h:"alig vár valamit", x:"I'm looking forward to seeing you next week.", q:"We really _____ our summer holiday in Greece."},
+            {e:"put off", d:"to delay doing something until a later time", h:"elhalaszt", x:"Don't put off your homework until Sunday night.", q:"They had to _____ the match because of heavy rain."},
+            {e:"turn down", d:"to refuse or reject an offer or invitation", h:"visszautasít / elutasít", x:"She turned down the job because the salary was too low.", q:"He couldn't _____ such a generous invitation."},
+            {e:"spectacular", d:"extremely impressive, exciting, or beautiful to look at", h:"látványos / lenyűgöző", x:"The view from the top of the mountain was spectacular.", q:"The fireworks display on New Year's Eve was truly _____."},
+            {e:"thrilling", d:"causing a sudden feeling of extreme excitement", h:"izgalmas / borzongató", x:"Bungee jumping is a thrilling extreme sport.", q:"The final ten minutes of the football match were _____."},
+            {e:"exhausted", d:"extremely tired and having no energy left", h:"kimerült", x:"After running a marathon, he was completely exhausted.", q:"I worked twelve hours today, so I feel totally _____."},
+            {e:"terrified", d:"feeling extreme fear; very frightened", h:"rémült / halálra rémült", x:"She is terrified of spiders and heights.", q:"He was _____ when the plane hit severe turbulence."},
+            {e:"fascinating", d:"extremely interesting and captivating", h:"lenyűgöző / rendkívül érdekes", x:"I watched a fascinating documentary about space.", q:"Ancient Egyptian history is a _____ subject."},
+            {e:"audience", d:"the group of people watching or listening to a performance", h:"közönség", x:"The audience clapped loudly at the end of the play.", q:"Over five hundred people sat in the theatre _____."},
+            {e:"perform", d:"to entertain people by singing, dancing, or acting", h:"fellép / előad", x:"The band will perform live at the stadium.", q:"She loves to _____ classical music on the piano."},
+            {e:"rehearse", d:"to practise a play, concert, or speech before performing it", h:"próbál (előadásra)", x:"The actors rehearsed their lines for weeks.", q:"The orchestra needs to _____ one more time before tonight."},
+            {e:"creativity", d:"the ability to use your imagination to make new things", h:"kreativitás", x:"Painting allows children to express their creativity.", q:"Designing video games requires both logic and _____."},
+            {e:"equipment", d:"the tools, machines, or clothes needed for a particular activity", h:"felszerelés", x:"You need special equipment for scuba diving.", q:"The gym just bought brand-new fitness _____."},
+            {e:"instructor", d:"a person whose job is to teach a practical skill or sport", h:"oktató / edző", x:"My ski instructor was very patient with beginners.", q:"Listen carefully to your driving _____."},
+            {e:"overcome", d:"to successfully deal with and control a problem or fear", h:"legyőz / leküzd", x:"She worked hard to overcome her fear of flying.", q:"With determination, you can _____ any obstacle."}
+        ],
+        grammarRules: [
+            { title: "Relative Pronouns (who, which, that, whose, where)", desc: "Vonatkozó névmások: who/that (személyekre), which/that (dolgokra, állatokra), whose (birtoklásra - akinek a...), where (helyekre - ahol).", ex: "That is the instructor who taught me how to surf." },
+            { title: "Defining vs. Non-defining Relative Clauses", desc: "A meghatározó (defining) mellékmondat elengedhetetlen információt ad, nem teszünk vesszőt, és használhatunk 'that'-et. A nem meghatározó (non-defining) csak plusz információ, vesszők közé tesszük, és NEM használhatunk 'that'-et!", ex: "My brother, who lives in Madrid, is a chef." },
+            { title: "Used to vs. Be/Get used to", desc: "A 'used to + V1' múltbeli szokást jelent. A 'be used to + -ing/főnév' azt jelenti, hogy valaki már hozzászokott valamihez, a 'get used to + -ing/főnév' pedig a hozzászokás folyamatát.", ex: "I am used to waking up early now, though it was hard at first." },
+            { title: "Adjectives ending in -ed vs. -ing", desc: "A '-ed' végződésű melléknevek azt írják le, hogyan érez valaki (pl. exhausted, terrified). Az '-ing' végződésűek azt, milyen hatást vált ki valami (pl. exhausting, thrilling).", ex: "The hike was exhausting, so we were all exhausted." }
+        ],
+        grammarQuiz: [
+            { topic: "Relative Pronouns (People)", q: "She is the artist _____ paintings won first prize.", opts: ["who", "which", "whose", "where"], ans: 2 },
+            { topic: "Relative Pronouns (Places)", q: "This is the theatre _____ we rehearsed our school play.", opts: ["which", "where", "who", "whose"], ans: 1 },
+            { topic: "Non-defining Relative Clauses", q: "Mount Everest, _____ is 8,848 metres high, attracts many climbers.", opts: ["that", "where", "which", "who"], ans: 2 },
+            { topic: "Defining Relative Clauses", q: "The equipment _____ we need for diving is quite expensive.", opts: ["who", "where", "whose", "that"], ans: 3 },
+            { topic: "-ed vs -ing Adjectives", q: "We were _____ when we heard the loud thunder.", opts: ["terrifying", "terrified", "terrify", "terrifies"], ans: 1 },
+            { topic: "-ed vs -ing Adjectives", q: "The documentary about deep-sea creatures was truly _____.", opts: ["fascinated", "fascinate", "fascinating", "fascination"], ans: 2 },
+            { topic: "Be used to + -ing", q: "As a nurse, she is used to _____ night shifts.", opts: ["work", "worked", "working", "works"], ans: 2 },
+            { topic: "Get used to", q: "It took me a few weeks to get used to _____ on the left.", opts: ["driving", "drive", "drove", "driven"], ans: 0 },
+            { topic: "Relative Pronouns (Omission)", q: "That's the instructor _____ I told you about yesterday.", opts: ["whose", "where", "which", "who"], ans: 3 },
+            { topic: "Non-defining Relative Clauses", q: "Mr Brown, _____ teaches drama, used to be a famous actor.", opts: ["that", "who", "which", "whom"], ans: 1 }
+        ]
+    },
+    4: {
+        t: "Module 4: What happened?", i: "zap", c: "u4",
+        words: [
+            {e:"witness", d:"someone who sees an accident or crime happen", h:"szemtanú", x:"Police interviewed a witness at the scene of the crash.", q:"A _____ told officers what the thief was wearing."},
+            {e:"incident", d:"an unusual, exciting, or dangerous event that happens", h:"incidens / eset", x:"Nobody was injured during the incident.", q:"The police are investigating a strange _____ near the station."},
+            {e:"rescue", d:"to save someone from a dangerous or difficult situation", h:"megment / mentés", x:"Firefighters rescued the family from the burning house.", q:"Coastguards arrived by helicopter to _____ the sailors."},
+            {e:"survivor", d:"a person who continues to live after a dangerous event", h:"túlélő", x:"He was the only survivor of the plane crash.", q:"Rescue dogs searched the ruins for any _____."},
+            {e:"emergency", d:"a sudden, serious, and dangerous situation needing immediate action", h:"vészhelyzet", x:"Dial 112 in case of an emergency.", q:"Use this exit only in an _____."},
+            {e:"ambulance", d:"a special vehicle that takes sick or injured people to hospital", h:"mentőautó", x:"Someone called an ambulance immediately.", q:"The _____ arrived within five minutes with its siren on."},
+            {e:"unconscious", d:"in a state like sleep because of an injury or illness, not aware", h:"eszméletlen", x:"The cyclist was knocked unconscious in the fall.", q:"He hit his head and remained _____ for two minutes."},
+            {e:"bleed", d:"to lose blood from the body as a result of an injury", h:"vérzik", x:"His knee was bleeding after he fell off his bike.", q:"Press a clean cloth on the cut to stop it from _____."},
+            {e:"bruise", d:"a dark mark on the skin caused by a hit or fall", h:"zúzódás / kék-zöld folt", x:"I bumped into the table and got a big bruise on my leg.", q:"She had a purple _____ on her arm after the match."},
+            {e:"sprain", d:"to injure a joint such as an ankle or wrist by twisting it", h:"kificamít / megrándít", x:"He sprained his ankle while playing basketball.", q:"Be careful on the ice so you don't _____ your wrist."},
+            {e:"investigate", d:"to carefully examine the facts of a crime or event", h:"nyomoz / kivizsgál", x:"Detectives are investigating the bank robbery.", q:"Officials arrived to _____ the cause of the fire."},
+            {e:"clue", d:"a piece of information that helps solve a mystery or crime", h:"nyom / támpont", x:"The detective found an important clue on the floor.", q:"Footprints in the snow gave police their first _____."},
+            {e:"robbery", d:"the crime of stealing money or property from a bank or shop", h:"rablás", x:"The bank robbery happened in broad daylight.", q:"Two masked men were arrested after the jewellery _____."},
+            {e:"burglar", d:"a person who enters a building illegally in order to steal", h:"betörő", x:"The burglar broke in through a downstairs window.", q:"Our alarm system scared the _____ away."},
+            {e:"thief", d:"a person who steals something from another person", h:"tolvaj", x:"A thief stole my backpack on the crowded bus.", q:"The security camera caught the _____ taking the watch."},
+            {e:"shoplifting", d:"the crime of stealing goods from a shop while pretending to shop", h:"bolti lopás", x:"The store installed cameras to prevent shoplifting.", q:"The teenager was caught _____ a pair of sunglasses."},
+            {e:"suspect", d:"a person believed to have committed a crime", h:"gyanúsított", x:"Police questioned three suspects at the station.", q:"The main _____ had no alibi for Friday night."},
+            {e:"arrest", d:"when police take someone away because they may have broken the law", h:"letartóztat", x:"Police arrested the driver for speeding.", q:"Officers had enough evidence to _____ the criminal."},
+            {e:"escape", d:"to get away from a dangerous or confined place", h:"megszökik / elmenekül", x:"The cat escaped through the open kitchen window.", q:"Everyone managed to _____ from the building safely."},
+            {e:"vanish", d:"to disappear suddenly and completely", h:"nyomtalanul eltűnik", x:"The magician made the rabbit vanish into thin air.", q:"The ship seemed to _____ into the thick fog."},
+            {e:"mysterious", d:"strange, not known, or not understood", h:"rejtélyes / titokzatos", x:"We heard a mysterious noise coming from the attic.", q:"Nobody could explain the _____ disappearance of the painting."},
+            {e:"fortunately", d:"happening because of good luck", h:"szerencsére", x:"Fortunately, nobody was hurt in the accident.", q:"I forgot my umbrella, but _____ it stopped raining."},
+            {e:"break into", d:"to enter a building by force in order to steal", h:"betör valahova", x:"Thieves broke into the museum last night.", q:"Someone tried to _____ our car while it was parked outside."},
+            {e:"run away", d:"to leave a place or person quickly to escape", h:"elfut / elszökik", x:"The dog got scared by the fireworks and ran away.", q:"When the alarm rang, the intruders immediately _____."}
+        ],
+        grammarRules: [
+            { title: "Past Simple vs. Past Continuous", desc: "A Past Continuous-t (was/were + -ing) a múltban folyamatban lévő háttércselekvésekre használjuk, a Past Simple-t pedig a hirtelen bekövetkező, rövid eseményekre, amelyek megszakítják a folyamatot.", ex: "I was walking home when it suddenly started to rain." },
+            { title: "When vs. While / As", desc: "A 'while' és 'as' után általában folyamatos múlt idő (Past Continuous) áll, míg a 'when' után leggyakrabban egyszerű múlt idő (Past Simple).", ex: "While the burglar was climbing through the window, the alarm went off." },
+            { title: "Past Perfect Simple", desc: "A Past Perfect Simple-t (had + V3) olyan múltbeli cselekvésre használjuk, amely egy másik múltbeli esemény előtt történt meg ('előidejűség').", ex: "When the police arrived, the thieves had already escaped." },
+            { title: "Time Linkers (by the time, before, after, as soon as)", desc: "A 'by the time' és 'before' után Past Simple áll, a főmondatban pedig Past Perfect. Az 'after' után gyakran Past Perfect áll.", ex: "By the time the ambulance got there, he had regained consciousness." }
+        ],
+        grammarQuiz: [
+            { topic: "Past Simple vs Past Continuous", q: "While I _____ down the street, I witnessed a car crash.", opts: ["walked", "was walking", "had walked", "am walking"], ans: 1 },
+            { topic: "Past Perfect Simple", q: "When we got to the station, the train _____.", opts: ["already left", "was already leaving", "had already left", "has already left"], ans: 2 },
+            { topic: "When vs While", q: "The lights went out _____ we were watching a horror film.", opts: ["while", "during", "by the time", "before"], ans: 0 },
+            { topic: "Past Simple (Interrupting Action)", q: "Tom was playing football when he _____ his ankle.", opts: ["was spraining", "had sprained", "sprained", "sprains"], ans: 2 },
+            { topic: "Past Perfect Simple", q: "She was relieved because she _____ her lost passport.", opts: ["had found", "was finding", "finds", "has found"], ans: 0 },
+            { topic: "By the time", q: "By the time the firefighters arrived, the fire _____ to the roof.", opts: ["spread", "was spreading", "had spread", "has spread"], ans: 2 },
+            { topic: "Past Continuous (Parallel Actions)", q: "While Detective Harris was questioning the witness, his partner _____ notes.", opts: ["took", "was taking", "had taken", "takes"], ans: 1 },
+            { topic: "Past Perfect (Negative)", q: "He couldn't unlock the door because he _____ his keys at work.", opts: ["left", "was leaving", "had left", "leaves"], ans: 2 },
+            { topic: "After + Past Perfect", q: "After the thief _____ the bag, he ran away into the crowd.", opts: ["had grabbed", "was grabbing", "grabs", "has grabbed"], ans: 0 },
+            { topic: "Past Simple vs Past Continuous", q: "What _____ you _____ at 8 pm last night when I called?", opts: ["did / do", "had / done", "were / doing", "are / doing"], ans: 2 }
+        ]
+    },
+    5: {
+        t: "Module 5: Destinations", i: "plane", c: "u5",
+        words: [
+            {e:"destination", d:"the place where someone or something is going", h:"úti cél", x:"Spain is a popular holiday destination for families.", q:"After a ten-hour flight, we finally reached our _____."},
+            {e:"accommodation", d:"a place to live or stay in, such as a hotel or apartment", h:"szállás", x:"We booked our accommodation online.", q:"Finding affordable _____ in London can be difficult."},
+            {e:"itinerary", d:"a detailed plan or route of a journey", h:"útiterv", x:"Our itinerary includes visits to three museums.", q:"The tour guide handed out a printed _____ for the week."},
+            {e:"departure", d:"the act of leaving a place, especially to start a journey", h:"indulás / elutazás", x:"Please arrive two hours before your flight's departure.", q:"Check the _____ board to see which gate our flight uses."},
+            {e:"arrival", d:"the act of reaching a place at the end of a journey", h:"érkezés", x:"Our arrival in Rome was delayed by bad weather.", q:"Upon _____ at the hotel, guests receive a welcome drink."},
+            {e:"boarding pass", d:"a card or digital code needed to get onto a plane", h:"besállókártya", x:"Show your passport and boarding pass at the gate.", q:"I saved my _____ on my smartphone."},
+            {e:"luggage", d:"the bags and suitcases that you take with you when travelling", h:"poggyász / csomagok", x:"Don't leave your luggage unattended at the airport.", q:"We only took hand _____ for our weekend trip."},
+            {e:"customs", d:"the place at a border or airport where bags are checked", h:"vám / vámvizsgálat", x:"We walked through customs quickly because we had nothing to declare.", q:"Officers at _____ checked our passports and bags."},
+            {e:"currency", d:"the system or type of money used in a particular country", h:"valuta / pénznem", x:"The euro is the official currency in many European countries.", q:"You should exchange some _____ before flying to Japan."},
+            {e:"souvenir", d:"something you buy or keep to remind you of a holiday", h:"emléktárgy / szuvenír", x:"I bought a small Eiffel Tower model as a souvenir.", q:"That shop sells postcards, magnets, and other _____."},
+            {e:"sightseeing", d:"the activity of visiting interesting places as a tourist", h:"városnézés", x:"We spent all afternoon sightseeing in Vienna.", q:"A double-decker bus tour is great for _____."},
+            {e:"monument", d:"an old building or statue built to remember a person or event", h:"emlékmű / műemlék", x:"The Colosseum is Rome's most famous monument.", q:"Tourists gathered around the historic _____ to take photos."},
+            {e:"landmark", d:"a famous building or feature that is easily recognised", h:"nevezetesség / tájékozódási pont", x:"Big Ben is an iconic London landmark.", q:"The Sydney Opera House is a world-famous _____."},
+            {e:"scenery", d:"the natural features of an area, such as mountains and lakes", h:"táj / tájkép", x:"The mountain scenery in Switzerland is breathtaking.", q:"We stopped the car to admire the stunning coastal _____."},
+            {e:"resort", d:"a place where many people go for rest, sport, or holidays", h:"üdülőhely / üdülőközpont", x:"They stayed at a luxury ski resort in Austria.", q:"This seaside _____ is packed with tourists in July."},
+            {e:"cruise", d:"a holiday on a large ship that visits several places", h:"tengeri körutazás", x:"My grandparents went on a Mediterranean cruise.", q:"A river _____ along the Danube is very relaxing."},
+            {e:"excursion", d:"a short trip made for pleasure, often during a holiday", h:"kirándulás", x:"We booked a day excursion to the nearby island.", q:"The hotel organises boat _____ every morning."},
+            {e:"delay", d:"a period of time when you have to wait longer than expected", h:"késés", x:"Fog caused a two-hour delay at the airport.", q:"We apologise for the _____ to your train."},
+            {e:"cancel", d:"to decide that a planned event or trip will not happen", h:"töröl / lemond", x:"The airline had to cancel the flight due to the storm.", q:"If you _____ your hotel booking early, there is no fee."},
+            {e:"book in advance", d:"to reserve a ticket, room, or table before you need it", h:"előre lefoglal", x:"It's cheaper to book train tickets in advance.", q:"Restaurants get busy on Saturdays, so you should _____."},
+            {e:"check in", d:"to register at a hotel or airport upon arrival", h:"bejelentkezik (szállodába / reptéren)", x:"You can check in online 24 hours before your flight.", q:"We can _____ to our hotel room after 2 pm."},
+            {e:"set off", d:"to start a journey", h:"útnak indul", x:"We set off early in the morning to avoid traffic.", q:"What time do we need to _____ for the airport tomorrow?"},
+            {e:"take off", d:"when an aircraft leaves the ground and begins to fly", h:"felszáll (repülő)", x:"The plane took off smoothly despite the wind.", q:"Please fasten your seatbelts; we are about to _____."},
+            {e:"get away", d:"to go somewhere for a holiday or short break", h:"elutazik / kikapcsolódik", x:"I really need to get away for a few days.", q:"Let's _____ to the countryside this weekend."}
+        ],
+        grammarRules: [
+            { title: "Future Tenses: will vs. be going to", desc: "A 'will'-t hirtelen döntésekre, ígéretekre, felajánlásokra és véleményen alapuló jóslatokra használjuk. A 'be going to'-t már eldöntött szándékokra és látható jelből következtetett eseményekre.", ex: "Look at those black clouds! It's going to rain. / I'll help you with your luggage." },
+            { title: "Present Continuous & Present Simple for Future", desc: "A Present Continuous-t fix, leegyeztetett jövőbeli programokra használjuk. A Present Simple-t menetrendekre, indulási/érkezési időpontokra.", ex: "We are flying to Paris tomorrow. Our flight takes off at 7:30 am." },
+            { title: "Modal Verbs of Obligation & Necessity (must, have to, need to)", desc: "A 'must' belső kényszert vagy erős szabályt fejez ki. A 'have to' külső kötelezettséget. Tagadásban: 'mustn't' = tilos! 'don't have to / needn't' = nem szükséges, nem kötelező.", ex: "You mustn't take liquids over 100ml. You don't have to print your boarding pass." },
+            { title: "Modal Verbs of Advice & Possibility (should, had better, may, might, could)", desc: "A 'should' és 'had better' tanácsot ad. A 'may / might / could' jövőbeli bizonytalan lehetőséget fejez ki.", ex: "You had better book in advance because the resort might be full." }
+        ],
+        grammarQuiz: [
+            { topic: "Will (Spontaneous Decision)", q: "Your suitcase looks heavy! Wait, I _____ you carry it.", opts: ["am going to help", "will help", "help", "am helping"], ans: 1 },
+            { topic: "Be going to (Plan)", q: "We have already bought the tickets; we _____ around Italy next month.", opts: ["will travel", "are going to travel", "travel", "travelled"], ans: 1 },
+            { topic: "Present Simple (Timetable)", q: "Hurry up! The express train to Vienna _____ at 8:15 am.", opts: ["will leave", "is leaving", "leaves", "going to leave"], ans: 2 },
+            { topic: "Mustn't vs Don't have to", q: "Passengers _____ smoke anywhere on the aircraft. It is strictly forbidden.", opts: ["don't have to", "needn't", "mustn't", "shouldn't"], ans: 2 },
+            { topic: "Don't have to (No Obligation)", q: "Breakfast is included in the price, so we _____ pay extra for it.", opts: ["mustn't", "don't have to", "can't", "had better not"], ans: 1 },
+            { topic: "May / Might (Possibility)", q: "Take a warm jumper because it _____ get cold in the mountains tonight.", opts: ["must", "might", "has to", "should"], ans: 1 },
+            { topic: "Had better (Strong Advice)", q: "We'd better _____ now, or we'll miss our flight!", opts: ["set off", "setting off", "to set off", "sets off"], ans: 0 },
+            { topic: "Present Continuous (Arrangement)", q: "Everything is arranged: we _____ into the hotel at 3 pm tomorrow.", opts: ["check", "are checking", "will checked", "checked"], ans: 1 },
+            { topic: "Be going to (Prediction from Evidence)", q: "Look at the long queue at check-in! There _____ be a delay.", opts: ["will", "is going to", "can", "mustn't"], ans: 1 },
+            { topic: "Have to (External Obligation)", q: "Citizens from outside the EU _____ show a valid visa at customs.", opts: ["should", "might", "have to", "could"], ans: 2 }
+        ]
+    },
+    6: {
+        t: "Module 6: A modern world", i: "cpu", c: "u6",
+        words: [
+            {e:"artificial intelligence", d:"computer systems able to perform tasks that normally need human intelligence", h:"mesterséges intelligencia", x:"Artificial intelligence is changing how we work and study.", q:"Many modern apps use _____ to translate speech instantly."},
+            {e:"device", d:"an object or machine invented for a particular purpose", h:"eszköz / készülék", x:"You can connect up to five devices to this router.", q:"Please turn off all electronic _____ during takeoff."},
+            {e:"wireless", d:"using radio signals rather than wires or cables to connect", h:"vezeték nélküli", x:"I bought a pair of wireless headphones.", q:"Most cafés offer free _____ internet access."},
+            {e:"battery life", d:"the length of time a battery works before it needs recharging", h:"akkumulátor-üzemidő", x:"This laptop has an impressive 14-hour battery life.", q:"Lowering screen brightness helps extend your phone's _____."},
+            {e:"charger", d:"a device used for putting electricity into a battery", h:"töltő", x:"Can I borrow your phone charger for an hour?", q:"I forgot to pack my laptop _____ when I went on holiday."},
+            {e:"touchscreen", d:"a display screen that responds when you touch it with your finger", h:"érintőképernyő", x:"Modern cars often have a large touchscreen dashboard.", q:"You can zoom in on the map using the _____."},
+            {e:"software", d:"the programs and operating information used by a computer", h:"szoftver", x:"The company develops educational software for schools.", q:"Make sure you install the latest _____ update."},
+            {e:"hardware", d:"the physical parts of a computer system", h:"hardver", x:"The keyboard, monitor, and processor are all hardware.", q:"A technician came to repair the damaged server _____."},
+            {e:"application", d:"a computer program designed for a specific task (an app)", h:"alkalmazás", x:"This application helps you track your daily steps.", q:"Which messaging _____ do you use most often?"},
+            {e:"install", d:"to put a program onto a computer or set up equipment for use", h:"telepít / beszerel", x:"It only takes two minutes to install the program.", q:"We need to _____ a new printer in the office."},
+            {e:"delete", d:"to remove written text, a file, or data from a device", h:"töröl", x:"Be careful not to delete important documents.", q:"I accidentally _____ all the photos from my camera."},
+            {e:"backup", d:"an extra copy of computer files stored safely", h:"biztonsági mentés", x:"Always make a backup of your thesis on an external drive.", q:"Cloud storage creates an automatic _____ of your contacts."},
+            {e:"password", d:"a secret word or combination of characters used to log in", h:"jelszó", x:"Never share your bank password with anyone.", q:"Choose a strong _____ with letters, numbers, and symbols."},
+            {e:"cybercrime", d:"criminal activity carried out using computers or the internet", h:"kiberbűnözés", x:"Banks spend millions protecting customers from cybercrime.", q:"Online fraud and hacking are common forms of _____."},
+            {e:"privacy", d:"the right to keep your personal information and life secret", h:"magánélet / adatvédelem", x:"Check your privacy settings on social media.", q:"People are increasingly worried about online _____."},
+            {e:"invention", d:"a new machine, tool, or system created for the first time", h:"találmány", x:"The printing press was a world-changing invention.", q:"The smartphone is perhaps the most influential _____ of our era."},
+            {e:"breakthrough", d:"an important new discovery or development in science", h:"áttörés (tudományos)", x:"Scientists announced a major breakthrough in solar energy.", q:"Researchers made a medical _____ that could cure the disease."},
+            {e:"experiment", d:"a scientific test done to discover or prove something", h:"kísérlet", x:"Students carried out a chemistry experiment in the lab.", q:"The _____ proved that the new material is waterproof."},
+            {e:"eco-friendly", d:"not harmful to the environment", h:"környezetbarát", x:"Electric buses are more eco-friendly than diesel ones.", q:"We switched to _____ packaging made from recycled paper."},
+            {e:"renewable energy", d:"energy from natural sources like wind or sun that never runs out", h:"megújuló energia", x:"Solar and wind power are forms of renewable energy.", q:"Countries are investing heavily in _____ to cut emissions."},
+            {e:"recycle", d:"to process used materials so they can be used again", h:"újrahasznosít", x:"We separate glass, paper, and plastic to recycle them.", q:"Remember to _____ your empty aluminium cans."},
+            {e:"waste", d:"unwanted materials or substances left after use", h:"hulladék / pazarlás", x:"Reducing plastic waste protects ocean wildlife.", q:"Leaving the lights on all night is a _____ of electricity."},
+            {e:"run out of", d:"to use all of something so there is none left", h:"kifogy valamiből", x:"My phone ran out of battery right before the call.", q:"We need to buy printer ink before we _____ it."},
+            {e:"log in", d:"to connect to a computer system using a username and password", h:"bejelentkezik (fiókba)", x:"Enter your email address to log in to your account.", q:"I couldn't _____ because I forgot my username."}
+        ],
+        grammarRules: [
+            { title: "Zero Conditional (Általános igazságok)", desc: "Szerkezete: If + Present Simple, Present Simple. Természeti törvényekre, mindig igaz tényekre és automatikus következményekre használjuk.", ex: "If you heat water to 100°C, it boils. / If you press this button, the device turns on." },
+            { title: "First Conditional (Valószínű jövőbeli feltétel)", desc: "Szerkezete: If + Present Simple, will / can / may + V1. Olyan jövőbeli helyzetekre, amelyeknek reális esélyük van.", ex: "If we install this software, our computer will run faster." },
+            { title: "Time Clauses in the Future (when, as soon as, until, before, after)", desc: "Jövő időre utaló időhatározói mellékmondatokban (when, as soon as, until, before, after) SOHA nem használunk 'will'-t, hanem Present Simple-t!", ex: "I'll call you as soon as I log in. (NEM: as soon as I will log in)" },
+            { title: "Unless (= If not)", desc: "Az 'unless' jelentése: 'ha csak nem / hacsak nem'. Utána állító alakú ige áll!", ex: "You won't access the files unless you know the password." }
+        ],
+        grammarQuiz: [
+            { topic: "Zero Conditional", q: "If you _____ a file to the Recycle Bin, you can still restore it.", opts: ["will move", "moved", "move", "are moving"], ans: 2 },
+            { topic: "First Conditional", q: "If we use more renewable energy, air pollution _____ significantly.", opts: ["decreases", "will decrease", "decreased", "would decrease"], ans: 1 },
+            { topic: "Time Clauses (As soon as)", q: "I will send you the link as soon as I _____ the video.", opts: ["will upload", "uploaded", "upload", "am uploading"], ans: 2 },
+            { topic: "Unless", q: "Your laptop won't work _____ you plug in the charger.", opts: ["if", "unless", "when", "as soon as"], ans: 1 },
+            { topic: "Time Clauses (Until)", q: "Don't turn off the computer until the update _____.", opts: ["finishes", "will finish", "finished", "is finish"], ans: 0 },
+            { topic: "First Conditional (Modal)", q: "If you don't back up your data, you _____ lose everything.", opts: ["must", "might", "would", "had to"], ans: 1 },
+            { topic: "Zero Conditional", q: "When the battery level _____ below 5%, the screen dims automatically.", opts: ["will drop", "dropped", "drops", "is drop"], ans: 2 },
+            { topic: "Unless vs If", q: "_____ you choose a stronger password, hackers could break into your account.", opts: ["If", "When", "Unless", "As soon as"], ans: 2 },
+            { topic: "First Conditional (Imperative)", q: "If the app _____ again, restart your phone.", opts: ["crashes", "will crash", "crashed", "crashing"], ans: 0 },
+            { topic: "Time Clauses (Before)", q: "Make sure you log out before you _____ the shared computer.", opts: ["will leave", "left", "leave", "leaving"], ans: 2 }
+        ]
+    },
+    7: {
+        t: "Module 7: Choices", i: "git-fork", c: "u7",
+        words: [
+            {e:"decision", d:"a choice that you make after thinking carefully", h:"döntés", x:"Choosing a university is a big decision.", q:"She made the right _____ to accept the scholarship."},
+            {e:"option", d:"one of the things you can choose to do", h:"lehetőség / opció", x:"We discussed all the available options before voting.", q:"Working from home is a great _____ for parents."},
+            {e:"advantage", d:"a positive feature or benefit that makes something better", h:"előny", x:"Speaking two languages is a huge advantage.", q:"One _____ of living in the city is good public transport."},
+            {e:"disadvantage", d:"a negative feature that causes problems or makes something worse", h:"hátrány", x:"The main disadvantage of the flat is the street noise.", q:"Every solution has both advantages and _____."},
+            {e:"consequence", d:"a result or effect of an action or decision", h:"következmény", x:"You must think about the consequences of your actions.", q:"Skipping classes can have serious _____ for your grades."},
+            {e:"regret", d:"to feel sorry or disappointed about something you did or didn't do", h:"megbán", x:"I regret not studying harder for the test.", q:"If you turn down this offer, you might _____ it later."},
+            {e:"hesitate", d:"to pause before doing something because you are unsure", h:"habozik / tétovázik", x:"Please don't hesitate to ask if you need help.", q:"She _____ for a moment before jumping into the cold pool."},
+            {e:"make up one's mind", d:"to finally make a decision after thinking", h:"elszánja magát / dönt", x:"I can't make up my mind which dress to buy.", q:"Have you _____ yet about where to go on holiday?"},
+            {e:"change one's mind", d:"to form a new opinion or make a different decision", h:"meggondolja magát", x:"At first he refused, but later he changed his mind.", q:"It's raining, so we _____ about having a picnic."},
+            {e:"diet", d:"the type of food and drink that someone regularly consumes", h:"étrend / diéta", x:"A balanced diet includes plenty of fruit and vegetables.", q:"Doctors recommend a healthy _____ and regular exercise."},
+            {e:"symptom", d:"a physical or mental sign that shows you have an illness", h:"tünet", x:"A sore throat and fever are common flu symptoms.", q:"If your _____ get worse, you should see a doctor."},
+            {e:"prescription", d:"a doctor's written order for a specific medicine", h:"orvosi recept / vény", x:"The doctor gave me a prescription for antibiotics.", q:"You can pick up your medicine at the pharmacy with this _____."},
+            {e:"treatment", d:"medical care given to a patient for an illness or injury", h:"kezelés (orvosi)", x:"She is receiving treatment for a knee injury.", q:"Early _____ helps patients recover much faster."},
+            {e:"recovery", d:"the process of becoming healthy and strong again", h:"felépülés / gyógyulás", x:"We wish you a quick and full recovery.", q:"After the operation, his _____ took three weeks."},
+            {e:"allergic", d:"having a medical reaction when you eat or touch a particular substance", h:"allergiás", x:"Tom is allergic to peanuts and seafood.", q:"I start sneezing around cats because I'm _____ to them."},
+            {e:"painkiller", d:"a medicine that reduces or removes physical pain", h:"fájdalomcsillapító", x:"I took a painkiller for my terrible headache.", q:"The dentist advised taking a _____ if the tooth hurts."},
+            {e:"stressful", d:"causing a lot of worry and nervous tension", h:"stresszes / feszült", x:"Moving house can be a very stressful experience.", q:"Air traffic control is an extremely _____ job."},
+            {e:"lifestyle", d:"the way in which a person or group lives", h:"életmód", x:"Regular yoga is part of her healthy lifestyle.", q:"Switching to an active _____ improved his sleep."},
+            {e:"habit", d:"something you do often and regularly, sometimes without thinking", h:"szokás", x:"Biting your nails is a hard habit to break.", q:"Drinking water first thing in the morning is a good _____."},
+            {e:"cut down on", d:"to reduce the amount of something you eat, drink, or use", h:"csökkent / visszavesz valamiből", x:"I'm trying to cut down on sugar and fast food.", q:"To save money, we decided to _____ eating out."},
+            {e:"take care of", d:"to look after someone or something", h:"gondoskodik valakiről / vigyáz", x:"She stayed home to take care of her sick brother.", q:"It's important to _____ your mental and physical health."},
+            {e:"work out", d:"to do physical exercise to keep fit", h:"edz / sportol", x:"Mark works out at the gym three times a week.", q:"I prefer to _____ outdoors in the park."},
+            {e:"put on weight", d:"to become heavier", h:"hízik / felszed pár kilót", x:"He put on weight during the winter holidays.", q:"If you eat too many sweets, you will _____."},
+            {e:"benefit", d:"a helpful or good effect that something has", h:"haszon / jótékony hatás", x:"One benefit of cycling is that it saves money on fuel.", q:"Regular swimming has many health _____."}
+        ],
+        grammarRules: [
+            { title: "Infinitives (to + V1) vs. Bare Infinitives (V1)", desc: "A 'to + V1' alakot használjuk bizonyos igék után (decide, hope, promise, refuse, manage, agree, afford), melléknevek után (easy to do), és célhatározóként. 'to' nélkül áll: segédigék (can, must, should), valamint a 'let' és 'make' után.", ex: "She decided to cut down on sugar. / My parents let me choose my own path." },
+            { title: "-ing Form (Gerund)", desc: "Az '-ing' alakot használjuk elöljárószók után (interested in, good at), alanyként, valamint bizonyos igék után (enjoy, avoid, finish, suggest, mind, keep, miss).", ex: "Working out regularly keeps you fit. I enjoy swimming in the sea." },
+            { title: "Verbs with BOTH to-infinitive and -ing (remember, forget, stop, try)", desc: "Jelentéskülönbség! 'stop + -ing' = abbahagy egy tevékenységet; 'stop + to V1' = megáll, hogy megtegyen valamit. 'remember + -ing' = emlékszik a múltra; 'remember + to V1' = nem felejt el megtenni valamit.", ex: "He stopped smoking. / He stopped to buy a bottle of water." },
+            { title: "Would rather vs. Had better", desc: "A 'would rather + V1' preferenciát fejez ki (inkább tennék valamit). A 'had better + V1' sürgős tanácsot (jobban tennéd, ha...).", ex: "I would rather stay home tonight. You had better see a doctor." }
+        ],
+        grammarQuiz: [
+            { topic: "Verb + to-infinitive", q: "After thinking for days, she finally decided _____ the job offer.", opts: ["accepting", "to accept", "accept", "accepted"], ans: 1 },
+            { topic: "Verb + -ing", q: "If you want to lose weight, you should avoid _____ late at night.", opts: ["to eat", "eat", "eating", "eaten"], ans: 2 },
+            { topic: "Bare Infinitive (make / let)", q: "The doctor made him _____ his diet completely.", opts: ["change", "to change", "changing", "changed"], ans: 0 },
+            { topic: "Stop + -ing vs to-infinitive", q: "On our way to the resort, we stopped _____ some fresh fruit.", opts: ["buying", "buy", "to buy", "bought"], ans: 2 },
+            { topic: "Preposition + -ing", q: "Thank you for _____ me make up my mind.", opts: ["help", "to help", "helping", "helped"], ans: 2 },
+            { topic: "Remember + -ing vs to-infinitive", q: "Please remember _____ your prescription before the pharmacy closes.", opts: ["collecting", "to collect", "collect", "collected"], ans: 1 },
+            { topic: "Would rather", q: "I'm exhausted, so I would rather _____ a film at home than go out.", opts: ["to watch", "watching", "watch", "watched"], ans: 2 },
+            { topic: "Adjective + to-infinitive", q: "It is essential _____ plenty of water in hot weather.", opts: ["drinking", "drink", "to drink", "drank"], ans: 2 },
+            { topic: "Suggest + -ing", q: "The coach suggested _____ twice a week to build stamina.", opts: ["to train", "training", "train", "trained"], ans: 1 },
+            { topic: "Regret + -ing", q: "I really regret _____ so much money on clothes I never wear.", opts: ["spending", "to spend", "spend", "spent"], ans: 0 }
+        ]
+    },
+    8: {
+        t: "Module 8: All the action", i: "trophy", c: "u8",
+        words: [
+            {e:"tournament", d:"a sports competition involving many teams or players", h:"bajnokság / torna", x:"Sixteen teams are competing in the tennis tournament.", q:"Our school won the regional basketball _____."},
+            {e:"championship", d:"a high-level competition to find the best player or team", h:"bajnokság (világ-/országos)", x:"She won the national swimming championship twice.", q:"The world _____ will take place in Tokyo next year."},
+            {e:"opponent", d:"the person or team you are playing against in a competition", h:"ellenfél", x:"He shook hands with his opponent after the match.", q:"Never underestimate your _____ in the final round."},
+            {e:"spectator", d:"a person who watches a sports event at a stadium or venue", h:"néző (helyszíni)", x:"Over 60,000 spectators cheered in the stadium.", q:"The rain didn't stop _____ from watching the race."},
+            {e:"referee", d:"the official who controls the game in sports like football", h:"játékvezető / bíró", x:"The referee blew the whistle for a penalty.", q:"The _____ showed a yellow card for the foul."},
+            {e:"coach", d:"a person who trains a sports player or team", h:"edző", x:"Our coach gave us great advice at half-time.", q:"The team thanked their _____ after winning the trophy."},
+            {e:"trophy", d:"a large silver or gold cup given as a prize for winning", h:"trófea / serleg", x:"The captain lifted the championship trophy high.", q:"Their school cabinet is full of football _____."},
+            {e:"medal", d:"a flat piece of metal given to the winner of a race or competition", h:"érem", x:"She won a silver medal in the 200m freestyle.", q:"Every runner who finished the race received a _____."},
+            {e:"pitch", d:"an area of grass marked out for playing football, rugby, or hockey", h:"sportpálya (füves)", x:"The players ran onto the muddy football pitch.", q:"Fans are not allowed onto the _____ during the game."},
+            {e:"court", d:"an area marked out for playing tennis, basketball, or volleyball", h:"pálya (tenisz/kosár)", x:"The tennis players walked onto the centre court.", q:"We booked a badminton _____ for Friday evening."},
+            {e:"track", d:"a circular path or road used for running or motor racing", h:"versenypálya / futópálya", x:"Athletes warmed up around the running track.", q:"The Formula 1 cars sped around the wet _____."},
+            {e:"score", d:"to win a point or goal in a game or sport", h:"gólt lő / pontot szerez", x:"He scored two goals in the last ten minutes.", q:"The final _____ was 3–2 to the home team."},
+            {e:"draw", d:"a game that ends with both teams having the same score", h:"döntetlen", x:"The match ended in a 1–1 draw.", q:"Neither team could score in extra time, so it was a _____."},
+            {e:"defeat", d:"to beat someone in a game or competition; or a loss", h:"legyőz / vereség", x:"They defeated the defending champions 2–0.", q:"It was their first _____ of the entire season."},
+            {e:"athlete", d:"a person who is very good at sports and competes in events", h:"sportoló / atléta", x:"Olympic athletes train for many hours every day.", q:"Every _____ dreams of representing their country."},
+            {e:"stamina", d:"the physical strength to do something for a long time", h:"állóképesség", x:"Marathon runners need incredible stamina.", q:"Cycling uphill builds leg strength and _____."},
+            {e:"injury", d:"physical damage or harm done to a person's body", h:"sérülés", x:"A knee injury forced him to miss the tournament.", q:"Warming up properly helps prevent sports _____."},
+            {e:"plot", d:"the main sequence of events in a book, film, or play", h:"cselekmény / történet", x:"The film has great acting, though the plot is predictable.", q:"I couldn't put the novel down because the _____ was so gripping."},
+            {e:"special effects", d:"unusual images or sounds created artificially for films", h:"különleges effektusok", x:"The sci-fi movie won an Oscar for its special effects.", q:"Modern action films rely heavily on digital _____."},
+            {e:"soundtrack", d:"the music recorded for a film or video game", h:"filmzene", x:"I listen to the film's soundtrack while studying.", q:"The composer won an award for the movie's _____."},
+            {e:"cast", d:"all the actors who perform in a play or film", h:"szereplőgárda", x:"The film features an all-star cast.", q:"The entire _____ came on stage at the end of the show."},
+            {e:"review", d:"a report in a newspaper or online giving an opinion of a film or book", h:"kritika / ismertető", x:"The new thriller received glowing reviews.", q:"I always read a _____ before buying cinema tickets."},
+            {e:"take part in", d:"to participate in an activity or event with other people", h:"részt vesz valamiben", x:"Over 200 students took part in the charity run.", q:"Are you going to _____ the school talent show?"},
+            {e:"cheer on", d:"to shout loudly to encourage a person or team", h:"szurkol / buzdít", x:"Thousands of fans lined the streets to cheer on the runners.", q:"We went to the stadium to _____ our national team."}
+        ],
+        grammarRules: [
+            { title: "Passive Voice: Present Simple & Past Simple", desc: "A szenvedő szerkezetet (be + V3) akkor használjuk, ha maga a cselekvés fontosabb, mint az, aki végzi. Present Simple: am/is/are + V3. Past Simple: was/were + V3.", ex: "Football is played worldwide. / The trophy was won by our school team." },
+            { title: "Passive Voice: Present Perfect & Modal Verbs", desc: "Present Perfect Passive: have/has been + V3. Módbeli segédigékkel: modal (must/can/will/should) + be + V3. A cselekvő megnevezéséhez a 'by' szócskát használjuk.", ex: "All tickets have been sold. / The match will be broadcast live." },
+            { title: "Clauses of Concession (although, even though, in spite of, despite)", desc: "Megengedő mellékmondatok: az 'although' és 'even though' után tagmondat (alany + állítmány) áll. A 'despite' és 'in spite of' után főnév, névmás vagy -ing alak!", ex: "Although it was raining, they played. / Despite the rain, they played." },
+            { title: "Clauses of Result (so... that / such... that)", desc: "Következményes szerkezetek: 'so + melléknév/határozószó + that', illetve 'such + (a/an) + melléknév + főnév + that'.", ex: "The match was so exciting that nobody left early. It was such a thrilling game that fans cheered for hours." }
+        ],
+        grammarQuiz: [
+            { topic: "Present Simple Passive", q: "The Olympic Games _____ every four years.", opts: ["hold", "are held", "were held", "have held"], ans: 1 },
+            { topic: "Past Simple Passive", q: "The winning goal _____ in the 89th minute by the team captain.", opts: ["scored", "is scored", "was scored", "has been scored"], ans: 2 },
+            { topic: "Present Perfect Passive", q: "Bad news! Tomorrow's tennis tournament _____ because of the storm.", opts: ["has cancelled", "was cancelling", "has been cancelled", "is cancelling"], ans: 2 },
+            { topic: "Modal Passive", q: "Protective helmets must _____ by all cyclists during the race.", opts: ["wear", "be worn", "wearing", "been worn"], ans: 1 },
+            { topic: "Although vs Despite", q: "_____ having a minor injury, the athlete finished the marathon.", opts: ["Although", "Even though", "Despite", "However"], ans: 2 },
+            { topic: "Although + Clause", q: "_____ the film had great special effects, the plot was quite boring.", opts: ["In spite of", "Despite", "Although", "Because of"], ans: 2 },
+            { topic: "So ... that", q: "The soundtrack was _____ moving that many spectators cried.", opts: ["such", "so", "such a", "too"], ans: 1 },
+            { topic: "Such ... that", q: "It was _____ gripping thriller that we watched it twice.", opts: ["so", "such", "such a", "very"], ans: 2 },
+            { topic: "Passive Agent (by)", q: "The soundtrack for the movie was composed _____ a famous pianist.", opts: ["from", "with", "by", "of"], ans: 2 },
+            { topic: "Future Passive (will be + V3)", q: "The gold medals _____ to the winners at the closing ceremony.", opts: ["will present", "will be presented", "are presenting", "presented"], ans: 1 }
+        ]
+    },
+    9: {
+        t: "Module 9: Career paths", i: "briefcase", c: "u9",
+        words: [
+            {e:"occupation", d:"a person's job or regular profession", h:"foglalkozás / szakma", x:"Please write your name, age, and occupation on the form.", q:"Teaching is a rewarding _____ that requires patience."},
+            {e:"qualification", d:"an official exam passed or course completed for a job", h:"képesítés / végzettség", x:"You need medical qualifications to become a surgeon.", q:"Experience is useful, but formal _____ are also required."},
+            {e:"applicant", d:"a person who formally asks for a job or university place", h:"jelentkező / pályázó", x:"There were over eighty applicants for the position.", q:"Each _____ must submit a CV and a cover letter."},
+            {e:"interview", d:"a formal meeting where someone is asked questions to see if they are right for a job", h:"állásinterjú", x:"I have a job interview at a software company tomorrow.", q:"Dress smartly and arrive ten minutes early for your _____."},
+            {e:"salary", d:"a fixed amount of money paid regularly for doing a job", h:"fizetés (havi/éves)", x:"They offer an attractive starting salary.", q:"She was offered a higher _____ at her new company."},
+            {e:"wage", d:"money paid every week or hour, usually for physical or part-time work", h:"munkabér (órára/hétre)", x:"He earns a good hourly wage working at the café.", q:"The government raised the national minimum _____."},
+            {e:"promotion", d:"a move to a more important job or higher rank in a company", h:"előléptetés", x:"After two years of hard work, Mark got a promotion.", q:"She celebrated her _____ to regional sales manager."},
+            {e:"resign", d:"to officially tell your employer that you are leaving your job", h:"felmond / lemond", x:"She decided to resign from her post to travel the world.", q:"He had to _____ from his job when his family moved abroad."},
+            {e:"retire", d:"to stop working permanently, usually because of age", h:"nyugdíjba megy", x:"My grandfather plans to retire when he turns 65.", q:"After forty years as a teacher, Mrs Nagy will _____ this June."},
+            {e:"unemployed", d:"not having a paid job although able to work", h:"munkanélküli", x:"He was unemployed for three months before finding work.", q:"The new factory will create jobs for _____ locals."},
+            {e:"full-time", d:"working the whole of the normal working week (around 40 hours)", h:"teljes munkaidős", x:"She found a full-time job as a graphic designer.", q:"Balancing _____ study with a part-time job is tough."},
+            {e:"part-time", d:"working for only part of the day or week", h:"részmunkaidős", x:"Many university students take part-time jobs in shops.", q:"He works _____ on Fridays and Saturdays."},
+            {e:"shift", d:"a set period of time worked by a group of workers", h:"műszak", x:"Nurses and factory workers often work night shifts.", q:"My morning _____ starts at 6 am and finishes at 2 pm."},
+            {e:"overtime", d:"extra hours worked beyond your normal working time", h:"túlóra", x:"We had to work overtime to finish the project.", q:"Employees are paid extra when they do _____."},
+            {e:"deadline", d:"a time or day by which something must be finished", h:"határidő", x:"The deadline for applications is next Friday.", q:"We worked late to meet the strict project _____."},
+            {e:"vacancy", d:"a job or position that is available for someone to fill", h:"üres álláshely", x:"There is a vacancy in our customer service department.", q:"Check the company website to see if there are any _____."},
+            {e:"internship", d:"a period of temporary work experience for students or graduates", h:"szakmai gyakorlat", x:"She did a summer internship at an architecture firm.", q:"An _____ is a great way to gain practical industry experience."},
+            {e:"reliable", d:"able to be trusted to do what is expected or promised", h:"megbízható", x:"Anna is a very reliable employee who is never late.", q:"Employers look for _____ team members."},
+            {e:"punctual", d:"arriving or doing something at the exact expected time", h:"pontos", x:"Being punctual for meetings shows respect.", q:"Trains in Switzerland are famous for being _____."},
+            {e:"hard-working", d:"putting a lot of effort and energy into your work", h:"szorgalmas / keményen dolgozó", x:"He is one of the most hard-working students in class.", q:"With a _____ team, we will finish ahead of schedule."},
+            {e:"flexible", d:"able to change or adapt easily to different situations", h:"rugalmas", x:"The company offers flexible working hours.", q:"You need to be _____ when working in event management."},
+            {e:"earn a living", d:"to make enough money to pay for your housing, food, and needs", h:"megélhetést biztosít / pénzt keres", x:"He earns a living as a freelance photographer.", q:"It's wonderful when you can _____ doing something you love."},
+            {e:"apply for", d:"to make a formal request for a job, course, or grant", h:"jelentkezik / pályázik valamire", x:"I'm going to apply for the marketing assistant role.", q:"Over fifty people _____ the internship."},
+            {e:"take on", d:"to employ someone or accept a new responsibility", h:"felvesz (alkalmaz) / elvállal", x:"The shop is taking on extra staff for Christmas.", q:"Don't _____ more work than you can handle."}
+        ],
+        grammarRules: [
+            { title: "Second Conditional (Képzeletbeli / Valószínűtlen jelen)", desc: "Szerkezete: If + Past Simple, would / could / might + V1. Olyan jelenbeli vagy jövőbeli helyzetekre használjuk, amelyek nem valósak vagy nagyon valószínűtlenek. A 'be' ige múlt ideje gyakran 'were' minden személyben.", ex: "If I had more qualifications, I would apply for that job. If I were you, I would accept it." },
+            { title: "Wish / If only + Past Simple", desc: "Jelenre vonatkozó óhaj, amikor azt kívánjuk, bárcsak másképp lenne valami most: 'I wish / If only + Past Simple'.", ex: "I wish I earned a higher salary. If only I didn't have to work overtime today." },
+            { title: "Reported Speech: Statements (Függő beszéd - Kijelentések)", desc: "Ha a bevezető ige múlt idejű (said, told), az igeidők egy lépéssel hátrébb tolódnak: Present Simple -> Past Simple, Present Continuous -> Past Continuous, Past Simple / Present Perfect -> Past Perfect, will -> would, can -> could.", ex: "'I am working late,' she said. -> She said (that) she was working late." },
+            { title: "Say vs. Tell", desc: "A 'tell' után mindig áll részeshatározó (személy: told me, told us), míg a 'say' után nem áll személy (vagy csak 'to'-val: said to me).", ex: "He told me that he had resigned. / He said that he had resigned." }
+        ],
+        grammarQuiz: [
+            { topic: "Second Conditional", q: "If I _____ you, I would prepare carefully for the job interview.", opts: ["am", "was being", "were", "had been"], ans: 2 },
+            { topic: "Second Conditional (Result Clause)", q: "If she spoke German fluently, she _____ a promotion easily.", opts: ["will get", "would get", "got", "gets"], ans: 1 },
+            { topic: "Wish + Past Simple", q: "I wish I _____ work shifts every weekend.", opts: ["don't have to", "didn't have to", "won't have to", "haven't had to"], ans: 1 },
+            { topic: "Reported Speech (Tense Backshift)", q: "'I am looking for a part-time job,' Tom said. -> Tom said he _____ for a part-time job.", opts: ["is looking", "looked", "was looking", "has looked"], ans: 2 },
+            { topic: "Say vs Tell", q: "The manager _____ us that there were two vacancies in the team.", opts: ["said", "told", "spoke", "talked"], ans: 1 },
+            { topic: "Reported Speech (will -> would)", q: "'I will send you my CV tomorrow,' she promised. -> She promised she _____ her CV the next day.", opts: ["will send", "sent", "would send", "sends"], ans: 2 },
+            { topic: "Reported Speech (Past -> Past Perfect)", q: "'I resigned from my job,' Mark told me. -> Mark told me he _____ from his job.", opts: ["resigns", "was resigning", "had resigned", "has resigned"], ans: 2 },
+            { topic: "If only + Past Simple", q: "If only we _____ a longer deadline for this report!", opts: ["have", "had", "will have", "are having"], ans: 1 },
+            { topic: "Reported Speech (can -> could)", q: "'I can start next Monday,' the applicant said. -> The applicant said she _____ start the following Monday.", opts: ["can", "could", "would", "may"], ans: 1 },
+            { topic: "Second Conditional", q: "What would you do if you _____ offered a job in another country?", opts: ["are", "will be", "were", "have been"], ans: 2 }
+        ]
+    },
+    10: {
+        t: "Module 10: Facts and figures", i: "bar-chart-3", c: "u10",
+        words: [
+            {e:"population", d:"all the people living in a particular country, area, or city", h:"népesség / lakosság", x:"The population of Tokyo is over 37 million.", q:"Roughly 20% of the country's _____ lives in the capital."},
+            {e:"average", d:"the usual or typical amount, level, or standard", h:"átlag / átlagos", x:"On average, people spend three hours a day online.", q:"The _____ temperature in July is 28 degrees Celsius."},
+            {e:"percentage", d:"an amount expressed as a number out of 100", h:"százalék / százalékos arány", x:"A high percentage of students passed the exam.", q:"What _____ of your income do you save each month?"},
+            {e:"majority", d:"the largest part or more than half of a group", h:"többség", x:"The majority of people agreed with the new plan.", q:"A large _____ of voters supported the green initiative."},
+            {e:"minority", d:"a small part or less than half of a group", h:"kisebbség", x:"Only a small minority of people still use landline phones.", q:"The new rule was opposed by a _____ of members."},
+            {e:"increase", d:"to become larger in number, amount, or level", h:"növekszik / növekedés", x:"Electric car sales increased by 40% last year.", q:"There has been a sharp _____ in online shopping."},
+            {e:"decrease", d:"to become smaller in number, amount, or level", h:"csökken / csökkenés", x:"Crime rates have decreased in the city centre.", q:"A steady _____ in energy use helped lower bills."},
+            {e:"double", d:"to become twice as much or twice as many", h:"megduplázódik / dupla", x:"The company's profits doubled in just two years.", q:"House prices have almost _____ over the past decade."},
+            {e:"estimate", d:"to guess or calculate the approximate size, cost, or number", h:"megbecsül / becslés", x:"Scientists estimate that there are millions of insect species.", q:"Experts _____ the repair will cost around €5,000."},
+            {e:"survey", d:"a set of questions asked to many people to gather information", h:"felmérés / közvélemény-kutatás", x:"A recent survey showed that 70% prefer remote work.", q:"We conducted a _____ among 500 university students."},
+            {e:"research", d:"careful study to discover new facts or information", h:"kutatás", x:"Medical research has saved millions of lives.", q:"She is doing _____ into renewable battery technology."},
+            {e:"evidence", d:"facts, objects, or signs that help prove something is true", h:"bizonyíték", x:"Scientists found evidence of water on Mars.", q:"There is strong _____ that exercise improves memory."},
+            {e:"accurate", d:"exact, correct, and without any mistakes", h:"pontos / precíz", x:"Make sure the measurements are completely accurate.", q:"Weather forecasts are much more _____ nowadays."},
+            {e:"enormous", d:"extremely large in size or amount", h:"óriási / hatalmas", x:"The blue whale is an enormous sea mammal.", q:"Building the tunnel required an _____ amount of money."},
+            {e:"tiny", d:"extremely small", h:"apró / parányi", x:"Microchips contain millions of tiny components.", q:"A hummingbird's egg is _____—smaller than a jellybean."},
+            {e:"wildlife", d:"animals, birds, and plants living in natural conditions", h:"vadvilág / élővilág", x:"National parks protect local wildlife.", q:"Deforestation threatens the _____ of the Amazon rainforest."},
+            {e:"endangered", d:"in danger of disappearing completely from the Earth", h:"veszélyeztetett", x:"Giant pandas are no longer critically endangered.", q:"Strict laws protect _____ species from illegal hunting."},
+            {e:"extinct", d:"no longer existing anywhere in the world", h:"kihalt", x:"Dinosaurs became extinct about 66 million years ago.", q:"If we don't protect their habitat, these tigers could become _____."},
+            {e:"drought", d:"a long period of time when there is little or no rain", h:"aszály / szárazság", x:"Farmers lost their crops during the severe drought.", q:"Months without rainfall caused a devastating _____."},
+            {e:"flood", d:"a large amount of water covering an area that is usually dry", h:"árvíz / áradás", x:"Heavy rain caused serious floods across the region.", q:"Many families had to leave their homes during the _____."},
+            {e:"earthquake", d:"a sudden, violent shaking of the Earth's surface", h:"földrengés", x:"Modern skyscrapers in Japan are built to survive earthquakes.", q:"The _____ measured 6.2 on the Richter scale."},
+            {e:"global warming", d:"the gradual increase in the Earth's average temperature", h:"globális felmelegedés", x:"Melting glaciers are a clear sign of global warming.", q:"Reducing carbon emissions helps slow down _____."},
+            {e:"on average", d:"usually, or based on a calculation of typical numbers", h:"átlagosan", x:"On average, a person laughs about 15 times a day.", q:"_____, women live slightly longer than men."},
+            {e:"account for", d:"to form a particular amount or part of something", h:"tesz ki (valamekkora hányadot)", x:"Transport accounts for nearly a quarter of carbon emissions.", q:"Online sales now _____ half of the company's revenue."}
+        ],
+        grammarRules: [
+            { title: "Comparative & Superlative Adjectives", desc: "Rövid melléknevek: -er / the -est (tiny -> tinier -> the tiniest). Hosszú melléknevek: more / the most (accurate -> more accurate -> the most accurate). Rendhagyók: good-better-best, bad-worse-worst, far-farther/further-farthest/furthest.", ex: "The blue whale is larger than any other animal. It is the largest mammal on Earth." },
+            { title: "Other Forms of Comparison: (not) as ... as", desc: "Egyenlőség kifejezése: 'as + melléknév + as' (olyan..., mint). Egyenlőtlenség: 'not as/so + melléknév + as' (nem olyan..., mint).", ex: "This survey is not as accurate as the previous one." },
+            { title: "Modifying Comparatives (much, a lot, far, a bit, slightly)", desc: "A középfokot nyomatékosíthatjuk: 'much / a lot / far' (sokkal), illetve enyhíthetjük: 'a bit / a little / slightly' (kicsit).", ex: "The population is much larger today than it was fifty years ago." },
+            { title: "Reported Questions & Commands (Függő kérdések és felszólítások)", desc: "Függő kérdésben egyenes szórend van (nincs segédige-fordítás, nincs kérdőjel!). Eldöntendő kérdésnél 'if' vagy 'whether' kötőszót használunk. Felszólításnál: ask/tell someone (not) to + V1.", ex: "She asked me how many species were endangered. / He told us not to waste water." }
+        ],
+        grammarQuiz: [
+            { topic: "Superlative Adjectives", q: "Antarctica is _____ and windiest continent on Earth.", opts: ["colder", "the coldest", "most cold", "the most cold"], ans: 1 },
+            { topic: "Modifying Comparatives", q: "The new survey results are _____ more accurate than last year's data.", opts: ["very", "much", "more", "so"], ans: 1 },
+            { topic: "Not as ... as", q: "This year's drought wasn't _____ severe as the one in 2022.", opts: ["so", "more", "than", "such"], ans: 0 },
+            { topic: "Reported Wh-Questions", q: "The reporter asked the scientist what the main cause of the flood _____.", opts: ["is", "was", "were", "has been"], ans: 1 },
+            { topic: "Reported Yes/No Questions", q: "She asked me _____ I had ever experienced an earthquake.", opts: ["that", "what", "whether", "which"], ans: 2 },
+            { topic: "Reported Commands", q: "The guide told the tourists _____ too close to the wild animals.", opts: ["not go", "not to go", "don't go", "to not going"], ans: 1 },
+            { topic: "Comparative Adjectives", q: "Renewable energy is becoming _____ every single year.", opts: ["more cheap", "cheapest", "cheaper", "the cheaper"], ans: 2 },
+            { topic: "Reported Questions (Word Order)", q: "He wanted to know how much wildlife _____ in the fire.", opts: ["had disappeared", "did disappear", "disappears", "has disappeared"], ans: 0 },
+            { topic: "Irregular Comparatives", q: "Air quality in the city was much _____ yesterday than today.", opts: ["badder", "worst", "worse", "more bad"], ans: 2 },
+            { topic: "Reported Requests", q: "The professor asked us _____ our research findings by Friday.", opts: ["submit", "submitting", "to submit", "submitted"], ans: 2 }
+        ]
+    },
+    11: {
+        t: "Module 11: Different cultures", i: "globe", c: "u11",
+        words: [
+            {e:"custom", d:"a traditional way of behaving or doing something in a society", h:"szokás / népszokás", x:"Taking off your shoes indoors is a common custom in Hungary.", q:"Every country has its own wedding _____ and rituals."},
+            {e:"tradition", d:"a belief, custom, or way of doing something passed down over generations", h:"hagyomány", x:"Eating fish soup on Christmas Eve is a family tradition.", q:"The festival keeps ancient local _____ alive."},
+            {e:"heritage", d:"the history, traditions, and buildings belonging to a country's past", h:"örökség (kulturális)", x:"The old town is a UNESCO World Heritage site.", q:"Folk music is an important part of our national _____."},
+            {e:"diversity", d:"the presence of many different types of people, cultures, or ideas", h:"sokszínűség", x:"London is famous for its cultural diversity.", q:"Celebrating _____ helps people understand one another."},
+            {e:"celebration", d:"a special social event or party to mark a happy occasion", h:"ünneplés / ünnepség", x:"The street celebration lasted until midnight.", q:"Fireworks are a key part of the national day _____."},
+            {e:"ceremony", d:"a formal public or religious event performed on a special occasion", h:"szertartás / ünnepség", x:"The graduation ceremony took place in the main hall.", q:"The opening _____ of the festival featured traditional dancers."},
+            {e:"hospitality", d:"friendly and generous reception and entertainment of guests", h:"vendégszeretet", x:"We were amazed by the warm hospitality of our hosts.", q:"Thank you so much for your kindness and _____."},
+            {e:"etiquette", d:"the formal rules of polite behaviour in a society or profession", h:"etikett / illemtan", x:"Learning basic dining etiquette is useful before travelling.", q:"Business _____ varies greatly between Europe and East Asia."},
+            {e:"stereotype", d:"a fixed, oversimplified idea about a particular type of person or group", h:"sztereotípia", x:"Travelling helps break down cultural stereotypes.", q:"Not all British people drink tea at 5 pm—that's just a _____."},
+            {e:"culture shock", d:"a feeling of confusion when visiting a country very different from your own", h:"kulturális sokk", x:"Moving from a small village to Tokyo caused some culture shock.", q:"He experienced mild _____ during his first week in India."},
+            {e:"multicultural", d:"including people from many different countries and cultures", h:"multikulturális / sokkultúrájú", x:"Toronto is one of the most multicultural cities in the world.", q:"Students in a _____ classroom learn about global perspectives."},
+            {e:"foreign", d:"belonging to or coming from a country that is not your own", h:"külföldi / idegen", x:"Speaking a foreign language opens many doors.", q:"She loves trying _____ dishes whenever she travels."},
+            {e:"local", d:"belonging to or connected with the particular area you live in or visit", h:"helyi", x:"We bought fresh honey from a local farmer.", q:"Ask the _____ residents where to find the best food."},
+            {e:"native", d:"connected with the place where you were born", h:"anyanyelvi / őshonos", x:"English is her native language, but she also speaks Spanish.", q:"Kangaroos are _____ to Australia."},
+            {e:"dialect", d:"a form of a language spoken in a particular region", h:"nyelvjárás / tájszólás", x:"People in the north speak with a strong regional dialect.", q:"Some words in the local _____ are hard for visitors to understand."},
+            {e:"ancestor", d:"a person in your family who lived a long time ago", h:"ős / előd", x:"Her ancestors came to Europe hundreds of years ago.", q:"Traditional dances tell stories about our _____."},
+            {e:"generation", d:"all the people of about the same age within a society or family", h:"generáció / nemzedék", x:"Three generations of the family attended the wedding.", q:"Recipes are often passed from one _____ to the next."},
+            {e:"respect", d:"polite behaviour towards someone or something you think is important", h:"tisztelet / tisztel", x:"Visitors should show respect when entering temples.", q:"It is important to _____ other people's beliefs."},
+            {e:"offend", d:"to make someone feel upset, insulted, or angry", h:"megsért / megbánt", x:"I didn't mean to offend you with my comment.", q:"Pointing your finger at people can _____ them in some cultures."},
+            {e:"adapt", d:"to change your behaviour so it is suitable for a new situation", h:"alkalmazkodik", x:"It took him a few months to adapt to the new climate.", q:"Travellers should _____ to local customs."},
+            {e:"cuisine", d:"a style or method of cooking, especially of a particular country", h:"konyhaművészet / gasztronómia", x:"Italian cuisine is loved all around the world.", q:"Spicy dishes are typical of Thai _____."},
+            {e:"ingredient", d:"one of the foods or liquids used to make a particular dish", h:"hozzávaló / összetevő", x:"Paprika is a key ingredient in traditional goulash.", q:"Always use fresh _____ for the best flavour."},
+            {e:"be aware of", d:"to know about or notice something", h:"tudatában van valaminek", x:"Tourists should be aware of local laws and customs.", q:"Are you _____ the time difference between London and New York?"},
+            {e:"pass down", d:"to give knowledge, stories, or objects to younger people", h:"továbbad / hagyományoz", x:"Grandma passed down her secret cake recipe to me.", q:"These folk tales have been _____ for centuries."}
+        ],
+        grammarRules: [
+            { title: "Third Conditional (Múltbeli, meg nem történt feltétel)", desc: "Szerkezete: If + Past Perfect (had + V3), would / could / might + have + V3. Olyan múltbeli helyzetekre használjuk, amelyeken már nem lehet változtatni.", ex: "If we had known about the custom, we wouldn't have offended our host." },
+            { title: "Wish / If only + Past Perfect", desc: "Múltbeli megbánás kifejezése, amikor azt kívánjuk, bárcsak másképp történt volna valami a múltban: 'I wish / If only + Past Perfect'.", ex: "I wish I had learnt a few phrases before visiting Japan." },
+            { title: "Modal Verbs + have + V3 (Deduction in the Past)", desc: "Múltbeli következtetés: 'must have + V3' (biztosan megtörtént), 'can't / couldn't have + V3' (lehetetlen, hogy megtörtént), 'may / might / could have + V3' (talán megtörtént).", ex: "They must have arrived by now. / She can't have understood the dialect." },
+            { title: "Should / Shouldn't have + V3", desc: "Múltbeli kritika vagy megbánás: valamit meg kellett volna tenni (should have + V3), vagy nem lett volna szabad megtenni (shouldn't have + V3).", ex: "You should have taken off your shoes at the door." }
+        ],
+        grammarQuiz: [
+            { topic: "Third Conditional", q: "If I had read about the local etiquette, I _____ such a silly mistake.", opts: ["won't make", "wouldn't make", "wouldn't have made", "hadn't made"], ans: 2 },
+            { topic: "Third Conditional (If-clause)", q: "We would have visited the ancient temple if we _____ more time.", opts: ["had had", "have had", "would have", "had"], ans: 0 },
+            { topic: "Wish + Past Perfect", q: "I wish I _____ more local cuisine while we were in Thailand.", opts: ["tried", "had tried", "would try", "have tried"], ans: 1 },
+            { topic: "Must have + V3", q: "Everyone is clapping and smiling—the opening ceremony _____ been wonderful!", opts: ["can't have", "must have", "shouldn't have", "would have"], ans: 1 },
+            { topic: "Can't have + V3", q: "Tom _____ offended them on purpose; he is always so polite!", opts: ["must have", "should have", "can't have", "might have"], ans: 2 },
+            { topic: "Should have + V3", q: "You _____ brought a small gift for the host family; it's a local custom.", opts: ["should have", "can't have", "mustn't have", "would have"], ans: 0 },
+            { topic: "If only + Past Perfect", q: "If only they _____ told us the festival was cancelled!", opts: ["have", "were", "had", "would"], ans: 2 },
+            { topic: "Might have + V3", q: "She didn't answer because she _____ misunderstood your question.", opts: ["must", "can't", "might have", "should"], ans: 2 },
+            { topic: "Shouldn't have + V3", q: "I feel sick now—I _____ eaten so much spicy food last night.", opts: ["shouldn't have", "mustn't have", "couldn't have", "wouldn't have"], ans: 0 },
+            { topic: "Third Conditional", q: "If our ancestors _____ those stories, we would have forgotten our heritage.", opts: ["didn't pass down", "hadn't passed down", "wouldn't pass down", "haven't passed down"], ans: 1 }
+        ]
+    },
+    12: {
+        t: "Module 12: That's life", i: "heart-handshake", c: "u12",
+        words: [
+            {e:"attitude", d:"the way you think and feel about someone or something", h:"hozzáállás / szemlélet", x:"A positive attitude helps you deal with daily stress.", q:"Her cheerful _____ makes her a joy to work with."},
+            {e:"optimistic", d:"hopeful and confident that good things will happen in the future", h:"optimista / derűlátó", x:"Despite the rain, we remained optimistic about the trip.", q:"An _____ person always sees the bright side of life."},
+            {e:"pessimistic", d:"expecting bad things to happen or expecting failure", h:"pesszimista / borúlátó", x:"Don't be so pessimistic—give it a try!", q:"He has a _____ view of the economy."},
+            {e:"generous", d:"willing to give money, help, or time freely to others", h:"nagylelkű", x:"It was very generous of you to pay for everyone's dinner.", q:"She is always _____ with her time and advice."},
+            {e:"grateful", d:"feeling or showing thanks because someone helped you", h:"hálás", x:"I'm deeply grateful for all your support during my exams.", q:"We are _____ to everyone who donated to the charity."},
+            {e:"sympathetic", d:"showing that you understand and care about someone's problems", h:"együttérző", x:"My friends were very sympathetic when I lost my dog.", q:"A good listener is patient and _____."},
+            {e:"jealous", d:"feeling unhappy or angry because someone has something you want", h:"féltékeny / irigy", x:"He felt a bit jealous of his brother's brand-new car.", q:"There's no need to be _____ of your friend's success."},
+            {e:"stubborn", d:"refusing to change your mind or stop doing something", h:"makacs", x:"He is too stubborn to admit when he is wrong.", q:"My little brother can be very _____ when he's tired."},
+            {e:"sensible", d:"having or showing good judgement and practical sense", h:"ésszerű / józan", x:"Wearing sturdy boots for a mountain hike is sensible.", q:"Saving part of your salary every month is a _____ habit."},
+            {e:"sensitive", d:"easily upset by things people say, or aware of others' feelings", h:"érzékeny", x:"Be gentle—she is very sensitive to criticism.", q:"Good teachers are _____ to the needs of their students."},
+            {e:"charity", d:"an organisation that gives money, food, or help to people in need", h:"jótékonysági szervezet", x:"All profits from the concert will go to a local charity.", q:"She volunteers at an animal _____ every Saturday."},
+            {e:"donate", d:"to give money, food, or clothes to help a person or organisation", h:"adományoz", x:"Thousands of people donated money after the earthquake.", q:"You can _____ old books and toys to the children's hospital."},
+            {e:"volunteer", d:"someone who does work without being paid to help others", h:"önkéntes", x:"Volunteers helped clean up the riverbanks.", q:"The festival couldn't run without its dedicated _____."},
+            {e:"community", d:"all the people who live in a particular area or share interests", h:"közösség", x:"The new library is a wonderful space for the community.", q:"Neighbours worked together to improve their local _____."},
+            {e:"elderly", d:"a polite word for old people", h:"idős", x:"We helped our elderly neighbour carry her groceries.", q:"The bus has priority seats for _____ passengers."},
+            {e:"neighbourhood", d:"a particular area of a town or city where people live", h:"környék / lakónegyed", x:"We moved to a quiet, leafy neighbourhood.", q:"Everyone in our _____ knows each other by name."},
+            {e:"support", d:"to help and encourage someone during a difficult time", h:"támogat / támogatás", x:"My family has always supported my career choices.", q:"True friends _____ each other through thick and thin."},
+            {e:"encourage", d:"to give someone confidence or hope to do something", h:"bátorít / ösztönöz", x:"Teachers should encourage students to ask questions.", q:"My parents _____ me to learn a musical instrument."},
+            {e:"inspire", d:"to make someone feel enthusiastic and want to do something creative or good", h:"inspirál / ösztönöz", x:"Her bravery inspired thousands of young athletes.", q:"A great book can _____ you to see the world differently."},
+            {e:"overcome", d:"to succeed in controlling or solving a difficult problem", h:"leküzd / legyőz", x:"He overcame many difficulties to become a doctor.", q:"Teamwork helped them _____ every challenge."},
+            {e:"coincidence", d:"an occasion when two similar things happen at the same time by chance", h:"véletlen egybeesés", x:"Meeting you on the same train was an amazing coincidence!", q:"What a _____—we're wearing the exact same sweater!"},
+            {e:"cheer up", d:"to become happier or make someone feel happier", h:"felvidul / felvidít", x:"I bought her some flowers to cheer her up.", q:"Listen to your favourite song to _____ when you feel down."},
+            {e:"count on", d:"to trust someone to help you or do what they promised", h:"számít valakire", x:"You can always count on me if you need a ride.", q:"In an emergency, it's good to have friends you can _____."},
+            {e:"make a difference", d:"to have an important positive effect on a situation or person", h:"változást hoz / számít", x:"Even small acts of kindness can make a difference.", q:"Volunteering in your town can truly _____ to people's lives."}
+        ],
+        grammarRules: [
+            { title: "Causative Form (Műveltető szerkezet: have / get something done)", desc: "Akkor használjuk, amikor valaki mással végeztetünk el egy szolgáltatást vagy munkát (nem mi magunk csináljuk). Szerkezete: have / get + tárgy + V3 (minden igeidőben).", ex: "We are having our house painted next week. / She had her hair cut yesterday." },
+            { title: "All / Both / Neither / None / Either", desc: "Két dologra: 'both' (mindkettő - többes szám), 'neither' (egyik sem - állító ige!), 'either' (bármelyik). Három vagy több dologra: 'all' (mind), 'none' (egyik sem - állító ige!).", ex: "Both volunteers were helpful. Neither of them was tired. None of the guests arrived late." },
+            { title: "Question Tags (Ugye? kérdések)", desc: "Állító mondat után tagadó utókérdés áll, tagadó mondat után állító! Mindig a mondat segédigéjét ismételjük meg.", ex: "You can count on him, can't you? / She hasn't donated yet, has she?" },
+            { title: "Reflexive Pronouns (Visszaható névmások: myself, yourself, themselves...)", desc: "Akkor használjuk, ha az alany és a tárgy ugyanaz a személy, vagy nyomatékosításként ('saját maga').", ex: "He built the community garden himself. / Enjoy yourselves at the celebration!" }
+        ],
+        grammarQuiz: [
+            { topic: "Causative Form (Present Continuous)", q: "We can't use the living room today because we _____ it decorated.", opts: ["have", "are having", "had", "were having"], ans: 1 },
+            { topic: "Causative Form (Past Simple)", q: "Mark _____ his bicycle repaired at the local workshop yesterday.", opts: ["has", "had", "was having", "is having"], ans: 1 },
+            { topic: "Neither / None", q: "_____ of my two brothers is stubborn; both are very easy-going.", opts: ["None", "Neither", "Either", "All"], ans: 1 },
+            { topic: "All / Both", q: "_____ volunteers in our neighbourhood received a thank-you certificate.", opts: ["Both", "Either", "All", "Neither"], ans: 2 },
+            { topic: "Question Tags (Positive -> Negative)", q: "She is very generous with her time, _____?", opts: ["isn't she", "is she", "doesn't she", "hasn't she"], ans: 0 },
+            { topic: "Question Tags (Negative -> Positive)", q: "You haven't forgotten our charity event tomorrow, _____?", opts: ["haven't you", "did you", "have you", "do you"], ans: 2 },
+            { topic: "Reflexive Pronouns", q: "Our elderly neighbour insists on doing all her shopping _____.", opts: ["her", "herself", "hers", "she"], ans: 1 },
+            { topic: "Question Tags (Modals)", q: "We can always count on our friends, _____?", opts: ["can we", "don't we", "can't we", "won't we"], ans: 2 },
+            { topic: "None of + Plural Noun", q: "_____ the applicants were pessimistic about the future.", opts: ["Neither of", "None of", "Both of", "Either of"], ans: 1 },
+            { topic: "Causative Form (Future)", q: "I'm going to _____ my eyes tested next Tuesday.", opts: ["have", "had", "having", "has"], ans: 0 }
+        ]
+    }
+};
+
+let curUnit = 1;
+let curMode = 'flashcards';
+
+// Flashcard state
+let fcBaseIndices = [];
+let fcQueue = [];
+let fcPos = 0;
+let fcFilter = 'all';
+let difficultWords = {}; // { unitId: Set of word indices }
+let fcRequeuedIds = new Set();
+
+// Vocabulary Practice state
+let vpOrder = [];
+let vpPos = 0;
+let vpScore = 0;
+let vpAnswered = false;
+
+// Grammar Practice state
+let gpQuestions = []; // Each item: { topic, q, shuffledOpts, correctIdx }
+let gpPos = 0;
+let gpScore = 0;
+let gpAnswered = false;
+
+function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function initMenu() {
+    const grid = document.getElementById('module-selector');
+    grid.innerHTML = '';
+    Object.keys(database).forEach(id => {
+        const mod = database[id];
+        grid.innerHTML += `
+            <div class="mod-card ${mod.c}" onclick="startUnit(${id})">
+                <div class="mod-icon-wrap"><i data-lucide="${mod.i}" size="28"></i></div>
+                <div class="mod-title">${mod.t}</div>
+                <div class="mod-sub">${mod.words.length} Words &bull; ${mod.grammarQuiz.length} Grammar Tasks</div>
+            </div>`;
+    });
+    lucide.createIcons();
+}
+
+function startUnit(id) {
+    curUnit = Number(id);
+    if (!difficultWords[curUnit]) difficultWords[curUnit] = new Set();
+
+    document.getElementById('menu-view').classList.add('hidden');
+    document.getElementById('app-view').style.display = 'block';
+    document.getElementById('unit-title').innerText = database[curUnit].t;
+
+    fcFilter = 'all';
+    buildFlashcardQueue(false);
+    resetAndShuffleVocabQuiz();
+    resetAndShuffleGrammarQuiz();
+    renderGrammarGuide();
+    setMode('flashcards');
+}
+
+function goHome() {
+    document.getElementById('menu-view').classList.remove('hidden');
+    document.getElementById('app-view').style.display = 'none';
+}
+
+function setMode(m) {
+    curMode = m;
+    document.getElementById('tab-flashcards').classList.toggle('active', m === 'flashcards');
+    document.getElementById('tab-vocab-practice').classList.toggle('active', m === 'vocab-practice');
+    document.getElementById('tab-grammar-practice').classList.toggle('active', m === 'grammar-practice');
+    document.getElementById('tab-grammar-guide').classList.toggle('active', m === 'grammar-guide');
+
+    document.getElementById('flashcards-ui').classList.toggle('hidden', m !== 'flashcards');
+    document.getElementById('vocab-practice-ui').classList.toggle('hidden', m !== 'vocab-practice');
+    document.getElementById('grammar-practice-ui').classList.toggle('hidden', m !== 'grammar-practice');
+    document.getElementById('grammar-guide-ui').classList.toggle('hidden', m !== 'grammar-guide');
+
+    if (m === 'flashcards') renderFlashcard();
+    if (m === 'vocab-practice') renderVocabQuestion();
+    if (m === 'grammar-practice') renderGrammarQuestion();
+    lucide.createIcons();
+}
+
+/* ================= FLASHCARDS ================= */
+function buildFlashcardQueue(shouldShuffle) {
+    const words = database[curUnit].words;
+    const diffSet = difficultWords[curUnit];
+
+    if (fcFilter === 'difficult' && diffSet.size > 0) {
+        fcBaseIndices = Array.from(diffSet);
+    } else {
+        fcFilter = 'all';
+        fcBaseIndices = words.map((_, i) => i);
+    }
+
+    if (shouldShuffle) {
+        fcBaseIndices = shuffleArray(fcBaseIndices);
+    }
+
+    fcQueue = [...fcBaseIndices];
+    fcRequeuedIds.clear();
+    fcPos = 0;
+    updateFlashcardFilterButtons();
+}
+
+function updateFlashcardFilterButtons() {
+    const words = database[curUnit].words;
+    const diffCount = difficultWords[curUnit].size;
+    document.getElementById('fc-all-count').innerText = words.length;
+    document.getElementById('fc-diff-count').innerText = diffCount;
+
+    const allBtn = document.getElementById('fc-filter-all');
+    const diffBtn = document.getElementById('fc-filter-diff');
+    allBtn.classList.toggle('active', fcFilter === 'all');
+    diffBtn.classList.toggle('difficult-active', fcFilter === 'difficult');
+}
+
+function setFlashcardFilter(filter) {
+    if (filter === 'difficult' && difficultWords[curUnit].size === 0) {
+        alert("No difficult words marked yet! Click 'Mark Difficult' on any flashcard first.");
+        return;
+    }
+    fcFilter = filter;
+    buildFlashcardQueue(false);
+    renderFlashcard();
+}
+
+function resetAndShuffleFlashcards() {
+    buildFlashcardQueue(true);
+    renderFlashcard();
+}
+
+function flipCard() {
+    document.getElementById('card-inner').classList.toggle('flipped');
+}
+
+function revealHungarian(e) {
+    e.stopPropagation();
+    document.getElementById('hun-word').classList.remove('hidden');
+    document.getElementById('reveal-hun-btn').classList.add('hidden');
+}
+
+function toggleDifficult(e) {
+    e.stopPropagation();
+    const wordIdx = fcQueue[fcPos];
+    const diffSet = difficultWords[curUnit];
+
+    if (diffSet.has(wordIdx)) {
+        diffSet.delete(wordIdx);
+        fcRequeuedIds.delete(wordIdx);
+    } else {
+        diffSet.add(wordIdx);
+        // Re-queue this difficult word 3 cards later (or at the end) so it reappears
+        if (!fcRequeuedIds.has(wordIdx)) {
+            const insertAt = Math.min(fcPos + 3, fcQueue.length);
+            fcQueue.splice(insertAt, 0, wordIdx);
+            fcRequeuedIds.add(wordIdx);
+        }
+    }
+
+    updateFlashcardFilterButtons();
+    if (fcFilter === 'difficult' && diffSet.size === 0) {
+        fcFilter = 'all';
+        buildFlashcardQueue(false);
+    }
+    renderFlashcard();
+}
+
+function renderFlashcard() {
+    if (fcQueue.length === 0) buildFlashcardQueue(false);
+    const wordIdx = fcQueue[fcPos];
+    const w = database[curUnit].words[wordIdx];
+    const isDiff = difficultWords[curUnit].has(wordIdx);
+    const total = fcQueue.length;
+    const pct = Math.round(((fcPos + 1) / total) * 100);
+
+    document.getElementById('eng-word').innerText = w.e;
+    document.getElementById('eng-ex').innerText = `"${w.x}"`;
+    document.getElementById('eng-def').innerText = w.d;
+    document.getElementById('hun-word').innerText = w.h;
+
+    document.getElementById('hun-word').classList.add('hidden');
+    document.getElementById('reveal-hun-btn').classList.remove('hidden');
+    document.getElementById('card-inner').classList.remove('flipped');
+
+    document.getElementById('counter-text').innerText = `${fcPos + 1} / ${total}`;
+    document.getElementById('fc-progress-label').innerText = `Card ${fcPos + 1} of ${total}`;
+    document.getElementById('fc-progress-pct').innerText = `${pct}%`;
+    document.getElementById('fc-progress-fill').style.width = `${pct}%`;
+
+    const isReappearance = fcRequeuedIds.has(wordIdx) && fcQueue.indexOf(wordIdx) !== fcPos;
+    const reqEl = document.getElementById('fc-requeue-msg');
+    if (isReappearance) {
+        reqEl.innerText = "Reviewing a marked difficult word!";
+        reqEl.classList.remove('hidden');
+    } else {
+        reqEl.classList.add('hidden');
+    }
+
+    const starFront = document.getElementById('star-btn-front');
+    const starBack = document.getElementById('star-btn-back');
+    [starFront, starBack].forEach(btn => {
+        btn.classList.toggle('is-difficult', isDiff);
+        btn.innerHTML = isDiff
+            ? `<i data-lucide="star" size="14"></i> Difficult`
+            : `<i data-lucide="star" size="14"></i> Mark Difficult`;
+    });
+    lucide.createIcons();
+}
+
+function navFlashcard(dir) {
+    const total = fcQueue.length;
+    fcPos = (fcPos + dir + total) % total;
+    renderFlashcard();
+}
+
+function speak(e) {
+    e.stopPropagation();
+    const wordIdx = fcQueue[fcPos];
+    const u = new SpeechSynthesisUtterance(database[curUnit].words[wordIdx].e);
+    u.lang = 'en-US';
+    window.speechSynthesis.speak(u);
+}
+
+/* ================= VOCABULARY PRACTICE (ONE-BY-ONE) ================= */
+function resetAndShuffleVocabQuiz() {
+    const words = database[curUnit].words;
+    vpOrder = shuffleArray(words.map((_, i) => i));
+    vpPos = 0;
+    vpScore = 0;
+    vpAnswered = false;
+    document.getElementById('vp-card').classList.remove('hidden');
+    document.getElementById('vp-summary').classList.add('hidden');
+    renderVocabQuestion();
+}
+
+function renderVocabQuestion() {
+    const total = vpOrder.length;
+    if (vpPos >= total) {
+        showVocabSummary();
+        return;
+    }
+
+    const w = database[curUnit].words[vpOrder[vpPos]];
+    vpAnswered = false;
+
+    const progressPct = Math.round((vpPos / total) * 100);
+    document.getElementById('vp-progress-label').innerText = `Question ${vpPos + 1} of ${total}`;
+    document.getElementById('vp-progress-pct').innerText = `${progressPct}%`;
+    document.getElementById('vp-progress-fill').style.width = `${progressPct}%`;
+
+    document.getElementById('vp-hint').innerText = `Definition: ${w.d}`;
+    document.getElementById('vp-sentence').innerHTML = w.q.replace('_____', '<b id="vp-gap" style="color:var(--primary); text-decoration: underline;">_____</b>');
+
+    const inp = document.getElementById('vp-input');
+    inp.value = '';
+    inp.className = 'quiz-input';
+    inp.disabled = false;
+
+    document.getElementById('vp-feedback').innerText = '';
+    document.getElementById('vp-check-btn').classList.remove('hidden');
+    document.getElementById('vp-reveal-btn').classList.remove('hidden');
+    document.getElementById('vp-next-btn').classList.add('hidden');
+
+    updateVocabScoreBadge();
+    setTimeout(() => inp.focus(), 100);
+}
+
+function checkVocabAnswer() {
+    if (vpAnswered) return;
+    const w = database[curUnit].words[vpOrder[vpPos]];
+    const correct = w.e.toLowerCase().trim();
+    const inp = document.getElementById('vp-input');
+    const val = inp.value.toLowerCase().trim();
+    const fb = document.getElementById('vp-feedback');
+
+    if (!val) return;
+
+    if (val === correct) {
+        vpAnswered = true;
+        vpScore++;
+        inp.className = 'quiz-input correct';
+        inp.disabled = true;
+        document.getElementById('vp-gap').innerText = w.e;
+        fb.innerText = `Correct! (${w.h})`;
+        fb.style.color = 'var(--success)';
+        finishVocabStep();
+    } else {
+        inp.className = 'quiz-input wrong';
+        fb.innerText = "Not quite — try again or click Show Answer.";
+        fb.style.color = 'var(--error)';
+    }
+}
+
+function revealVocabSolution() {
+    if (vpAnswered) return;
+    const w = database[curUnit].words[vpOrder[vpPos]];
+    const inp = document.getElementById('vp-input');
+    const fb = document.getElementById('vp-feedback');
+
+    vpAnswered = true;
+    inp.value = w.e;
+    inp.className = 'quiz-input wrong';
+    inp.disabled = true;
+    document.getElementById('vp-gap').innerText = w.e;
+    fb.innerText = `Answer: ${w.e} (${w.h})`;
+    fb.style.color = 'var(--error)';
+    finishVocabStep();
+}
+
+function finishVocabStep() {
+    document.getElementById('vp-check-btn').classList.add('hidden');
+    document.getElementById('vp-reveal-btn').classList.add('hidden');
+    document.getElementById('vp-next-btn').classList.remove('hidden');
+    updateVocabScoreBadge();
+}
+
+function nextVocabQuestion() {
+    vpPos++;
+    renderVocabQuestion();
+}
+
+function updateVocabScoreBadge() {
+    const total = vpOrder.length;
+    const pct = Math.round((vpScore / total) * 100);
+    document.getElementById('vp-score-badge').innerText = `Score: ${vpScore} / ${total} (${pct}%)`;
+}
+
+function showVocabSummary() {
+    const total = vpOrder.length;
+    const pct = Math.round((vpScore / total) * 100);
+    document.getElementById('vp-progress-label').innerText = `Completed ${total} of ${total}`;
+    document.getElementById('vp-progress-pct').innerText = `100%`;
+    document.getElementById('vp-progress-fill').style.width = `100%`;
+
+    document.getElementById('vp-card').classList.add('hidden');
+    document.getElementById('vp-summary').classList.remove('hidden');
+    document.getElementById('vp-final-pct').innerText = `${pct}%`;
+    document.getElementById('vp-final-detail').innerText = `You answered ${vpScore} out of ${total} vocabulary items correctly.`;
+}
+
+document.getElementById('vp-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        if (!vpAnswered) checkVocabAnswer();
+        else nextVocabQuestion();
+    }
+});
+
+/* ================= GRAMMAR PRACTICE (ONE-BY-ONE, VARIED LETTERS) ================= */
+function resetAndShuffleGrammarQuiz() {
+    const rawList = database[curUnit].grammarQuiz;
+    const shuffledTasks = shuffleArray(rawList);
+    let prevLetterIdx = -1;
+
+    // Shuffle options for each question and ensure the correct choice letter (A/B/C/D) is always varied
+    gpQuestions = shuffledTasks.map((item) => {
+        const correctText = item.opts[item.ans];
+        let shuffledOpts = shuffleArray(item.opts);
+        let newCorrectIdx = shuffledOpts.indexOf(correctText);
+
+        // Guarantee consecutive questions never share the same correct option letter
+        if (newCorrectIdx === prevLetterIdx && shuffledOpts.length > 1) {
+            const targetIdx = (prevLetterIdx + 1 + Math.floor(Math.random() * (shuffledOpts.length - 1))) % shuffledOpts.length;
+            [shuffledOpts[newCorrectIdx], shuffledOpts[targetIdx]] = [shuffledOpts[targetIdx], shuffledOpts[newCorrectIdx]];
+            newCorrectIdx = targetIdx;
+        }
+        prevLetterIdx = newCorrectIdx;
+
+        return {
+            topic: item.topic,
+            q: item.q,
+            opts: shuffledOpts,
+            ans: newCorrectIdx
+        };
+    });
+
+    gpPos = 0;
+    gpScore = 0;
+    gpAnswered = false;
+    document.getElementById('gp-card').classList.remove('hidden');
+    document.getElementById('gp-summary').classList.add('hidden');
+    renderGrammarQuestion();
+}
+
+function renderGrammarQuestion() {
+    const total = gpQuestions.length;
+    if (gpPos >= total) {
+        showGrammarSummary();
+        return;
+    }
+
+    const item = gpQuestions[gpPos];
+    gpAnswered = false;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const progressPct = Math.round((gpPos / total) * 100);
+    document.getElementById('gp-progress-label').innerText = `Exercise ${gpPos + 1} of ${total}`;
+    document.getElementById('gp-progress-pct').innerText = `${progressPct}%`;
+    document.getElementById('gp-progress-fill').style.width = `${progressPct}%`;
+
+    document.getElementById('gp-topic').innerText = item.topic;
+    document.getElementById('gp-question').innerHTML = item.q.replace('_____', '<b id="gp-gap" style="color:var(--primary); text-decoration: underline;">_____</b>');
+    document.getElementById('gp-feedback').innerText = '';
+    document.getElementById('gp-next-btn').classList.add('hidden');
+
+    const optsBox = document.getElementById('gp-options');
+    optsBox.innerHTML = item.opts.map((opt, idx) => `
+        <button class="mc-btn" id="gp-opt-${idx}" onclick="checkGrammarOption(${idx})">
+            <span class="mc-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+        </button>
+    `).join('');
+
+    updateGrammarScoreBadge();
+    lucide.createIcons();
+}
+
+function checkGrammarOption(chosenIdx) {
+    if (gpAnswered) return;
+    gpAnswered = true;
+
+    const item = gpQuestions[gpPos];
+    const letters = ['A', 'B', 'C', 'D'];
+    const fb = document.getElementById('gp-feedback');
+
+    item.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`gp-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === item.ans) btn.classList.add('correct');
+    });
+
+    document.getElementById('gp-gap').innerText = item.opts[item.ans];
+
+    if (chosenIdx === item.ans) {
+        gpScore++;
+        fb.innerText = `Correct! (${letters[item.ans]})`;
+        fb.style.color = 'var(--success)';
+    } else {
+        document.getElementById(`gp-opt-${chosenIdx}`).classList.add('wrong');
+        fb.innerText = `Incorrect — the right answer is ${letters[item.ans]}: ${item.opts[item.ans]}.`;
+        fb.style.color = 'var(--error)';
+    }
+
+    updateGrammarScoreBadge();
+    document.getElementById('gp-next-btn').classList.remove('hidden');
+}
+
+function nextGrammarQuestion() {
+    gpPos++;
+    renderGrammarQuestion();
+}
+
+function updateGrammarScoreBadge() {
+    const total = gpQuestions.length;
+    const pct = Math.round((gpScore / total) * 100);
+    document.getElementById('gp-score-badge').innerText = `Score: ${gpScore} / ${total} (${pct}%)`;
+}
+
+function showGrammarSummary() {
+    const total = gpQuestions.length;
+    const pct = Math.round((gpScore / total) * 100);
+    document.getElementById('gp-progress-label').innerText = `Completed ${total} of ${total}`;
+    document.getElementById('gp-progress-pct').innerText = `100%`;
+    document.getElementById('gp-progress-fill').style.width = `100%`;
+
+    document.getElementById('gp-card').classList.add('hidden');
+    document.getElementById('gp-summary').classList.remove('hidden');
+    document.getElementById('gp-final-pct').innerText = `${pct}%`;
+    document.getElementById('gp-final-detail').innerText = `You completed ${gpScore} out of ${total} grammar exercises correctly.`;
+}
+
+/* ================= GRAMMAR GUIDE (HUNGARIAN EXPLANATIONS) ================= */
+function renderGrammarGuide() {
+    const mod = database[curUnit];
+    const rulesContainer = document.getElementById('grammar-rules-list');
+    rulesContainer.innerHTML = mod.grammarRules.map(r => `
+        <div class="g-rule-card">
+            <div class="g-rule-title">${r.title}</div>
+            <div class="g-rule-desc">${r.desc}</div>
+            <div class="g-rule-ex">Példa: ${r.ex}</div>
+        </div>
+    `).join('');
+}
+
+initMenu();
+</script>
+</body>
+</html>
